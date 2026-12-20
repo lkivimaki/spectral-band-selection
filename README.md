@@ -35,7 +35,7 @@ spectral_band_selection/
    ```cmd
    python -m venv .venv
    .venv\Scripts\activate.bat
-   pip install numpy scipy pandas scikit-learn lightgbm rasterio matplotlib tqdm
+   pip install -r requirements.txt
    ```
 2. **Place & extract `enmap_eurocrops.tar.gz`** into `data/enmap_eurocrops/`.
 3. **Run the pipeline in order:**
