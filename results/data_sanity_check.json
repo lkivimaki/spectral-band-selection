@@ -1,0 +1,38 @@
+{
+  "splits": {
+    "train": {
+      "total_patches": 1260,
+      "patches_with_crops": 1242,
+      "total_foreground_pixels": 3631110,
+      "nodata_foreground_pixels": 30,
+      "valid_pixels": 3631080,
+      "cache_file": "data\\pixel_cache\\train.npz"
+    },
+    "val": {
+      "total_patches": 180,
+      "patches_with_crops": 176,
+      "total_foreground_pixels": 516665,
+      "nodata_foreground_pixels": 13,
+      "valid_pixels": 516652,
+      "cache_file": "data\\pixel_cache\\val.npz"
+    },
+    "test": {
+      "total_patches": 360,
+      "patches_with_crops": 357,
+      "total_foreground_pixels": 1050544,
+      "nodata_foreground_pixels": 8,
+      "valid_pixels": 1050536,
+      "cache_file": "data\\pixel_cache\\test.npz"
+    }
+  },
+  "global_min": -602,
+  "global_max": 20336,
+  "best_sample_train_patch": "0001143/04649.tif",
+  "best_sample_patch_classes": 11,
+  "best_sample_patch_pixels": 4928,
+  "split_overlaps": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  }
+}
