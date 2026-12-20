@@ -4,7 +4,7 @@ Reproducible Python pipeline for the Bachelor's thesis *"Optimizing Spectral Ban
 
 > **Data Licensing Note:** Raw EnMAP GeoTIFFs (`data/`) and the reference SpectralEarth archive (`ref_spectral_earth/`) are excluded from Git via `.gitignore` in accordance with DLR EnMAP terms (`Contains modified EnMAP data © DLR [2022–2024]`).
 >
-> **AI Assistance Note:** AI tools (Google Gemini / Antigravity CLI) assisted in writing, debugging, and refactoring these Python experiment and plotting scripts; all code, outputs, and figures were reviewed, executed, and verified by the author.
+> **AI Assistance Note:** AI tools (Google Gemini / Antigravity CLI) assisted in writing, debugging, refactoring, and documenting these Python experiment and plotting scripts; all code, outputs, and figures were reviewed, executed, and verified by the author.
 
 ---
 
