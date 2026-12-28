@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import gc
 import json
+import math
 import time
 from pathlib import Path
 
@@ -74,6 +75,22 @@ def main() -> None:
         raise ValueError(f"--k must be in [1, {n_total_bands}], got {args.k}")
 
     is_full_k202_run = args.k == n_total_bands
+
+    # Preserve RF max_features subsampling rule when transferring integer k=202 Optuna
+    # params to pruned k < 202 runs (otherwise sklearn clamps int > k to 100% bagging).
+    if (
+        not is_full_k202_run
+        and args.model == "rf"
+        and params_override is not None
+        and isinstance(params_override.get("max_features"), int)
+        and not isinstance(params_override.get("max_features"), bool)
+        and params_override["max_features"] > 1
+    ):
+        mf_int = int(params_override["max_features"])
+        if mf_int == int(math.sqrt(n_total_bands)):
+            params_override["max_features"] = "sqrt"
+        else:
+            params_override["max_features"] = round(mf_int / float(n_total_bands), 6)
 
     if not is_full_k202_run:
         if args.ranking_json is not None:

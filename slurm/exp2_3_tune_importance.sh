@@ -2,10 +2,10 @@
 #SBATCH --job-name=tune_imp
 #SBATCH --account=project_2023299
 #SBATCH --partition=small
-#SBATCH --time=02:30:00
+#SBATCH --time=04:00:00
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=16
-#SBATCH --mem=48G
+#SBATCH --cpus-per-task=24
+#SBATCH --mem=192G
 #SBATCH --array=0-7
 #SBATCH --output=logs/roihu/tune_imp_%A_%a.out
 #SBATCH --error=logs/roihu/tune_imp_%A_%a.err

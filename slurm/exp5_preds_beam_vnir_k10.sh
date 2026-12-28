@@ -5,7 +5,7 @@
 #SBATCH --time=01:00:00
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
-#SBATCH --mem=64G
+#SBATCH --mem=256G
 #SBATCH --array=0-1
 #SBATCH --output=logs/roihu/preds_vk10_%A_%a.out
 #SBATCH --error=logs/roihu/preds_vk10_%A_%a.err

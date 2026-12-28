@@ -5,7 +5,7 @@
 #SBATCH --time=06:00:00
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
-#SBATCH --mem=96G
+#SBATCH --mem=192G
 #SBATCH --array=0-1
 #SBATCH --output=logs/roihu/tune_k202_%A_%a.out
 #SBATCH --error=logs/roihu/tune_k202_%A_%a.err

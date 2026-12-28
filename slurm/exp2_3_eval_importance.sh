@@ -5,7 +5,7 @@
 #SBATCH --time=01:30:00
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
-#SBATCH --mem=96G
+#SBATCH --mem=320G
 #SBATCH --array=0-39
 #SBATCH --output=logs/roihu/eval_imp_%A_%a.out
 #SBATCH --error=logs/roihu/eval_imp_%A_%a.err

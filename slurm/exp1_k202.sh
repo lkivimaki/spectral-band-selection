@@ -2,10 +2,10 @@
 #SBATCH --job-name=exp1_k202
 #SBATCH --account=project_2023299
 #SBATCH --partition=small
-#SBATCH --time=03:00:00
+#SBATCH --time=04:00:00
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
-#SBATCH --mem=112G
+#SBATCH --mem=256G
 #SBATCH --array=0-9
 #SBATCH --output=logs/roihu/exp1_k202_%A_%a.out
 #SBATCH --error=logs/roihu/exp1_k202_%A_%a.err

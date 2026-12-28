@@ -1,6 +1,6 @@
 band_set_key,band_set_label,band_indices,wavelengths_nm,model,model_key,n_seeds,val_f1_mean,val_f1_std,test_f1_mean,test_f1_std,test_oa_mean,test_oa_std
-vnir_only,LGBM Beam (VNIR-only),"[54, 57, 74]","713.3, 734.4, 863.5",LightGBM,lgbm,5,0.2702,0.0002,0.2778,0.0001,0.4092,0.0001
-vnir_only,LGBM Beam (VNIR-only),"[54, 57, 74]","713.3, 734.4, 863.5",Random Forest,rf,5,0.2813,0.0001,0.2863,0.0001,0.4545,0.0001
+vnir_only,"LGBM Beam (VNIR-only, locked)","[54, 57, 74]","713.3, 734.4, 863.5",LightGBM,lgbm,5,0.2702,0.0002,0.2778,0.0001,0.4092,0.0001
+vnir_only,"LGBM Beam (VNIR-only, locked)","[54, 57, 74]","713.3, 734.4, 863.5",Random Forest,rf,5,0.2813,0.0001,0.2863,0.0001,0.4545,0.0001
 vnir_swir,LGBM Beam (VNIR+SWIR),"[55, 58, 73]","720.3, 741.6, 855.5",LightGBM,lgbm,5,0.2656,0.0003,0.274,0.0003,0.3949,0.0003
 vnir_swir,LGBM Beam (VNIR+SWIR),"[55, 58, 73]","720.3, 741.6, 855.5",Random Forest,rf,5,0.2807,0.0001,0.2868,0.0002,0.4396,0.0001
 rf_beam_vnir_swir,RF Beam (VNIR+SWIR),"[55, 58, 72]","720.3, 741.6, 847.6",LightGBM,lgbm,5,0.2629,0.0002,0.2766,0.0003,0.4006,0.0004
