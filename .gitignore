@@ -1,6 +1,8 @@
 # Large dataset files (download from DLR GeoService SpectralEarth)
 data/
 ref_spectral_earth/
+*.npz
+logs/
 
 # Python virtual environment & caches
 .venv/
@@ -8,6 +10,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
+.vs
 
 # OS & editor files
 .DS_Store

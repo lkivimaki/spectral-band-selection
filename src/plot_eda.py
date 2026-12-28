@@ -105,11 +105,10 @@ def plot_sample_patch(
 
     rgb = np.stack([cube[r_idx], cube[g_idx], cube[b_idx]], axis=-1).astype(np.float32)
     rgb[rgb == NODATA_VAL] = np.nan
-    for ch in range(3):
-        valid_vals = rgb[:, :, ch][~np.isnan(rgb[:, :, ch])]
-        p2, p98 = np.percentile(valid_vals, [2, 98])
-        rgb[:, :, ch] = np.clip((rgb[:, :, ch] - p2) / max(p98 - p2, 1e-6), 0.0, 1.0)
-    rgb = np.nan_to_num(rgb, nan=0.0)
+    valid_vals = rgb[~np.isnan(rgb)]
+    p99 = float(np.percentile(valid_vals, 99))
+    rgb = np.clip(np.maximum(np.nan_to_num(rgb, nan=0.0), 0.0) / max(p99, 1e-6), 0.0, 1.0)
+    rgb = np.power(rgb, 1.0 / 1.8)
 
     # Map mask to 0..14 (background = dark gray)
     code_to_idx = {int(c["hcat_code"]): int(c["class_idx"]) for c in classes_meta}

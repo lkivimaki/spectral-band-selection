@@ -187,7 +187,7 @@ def main() -> None:
         X_vt, y_vt = stratified_subsample(X_train_full, y_train_full, VERIFY_TRAIN_SIZE)
 
         cands_all = sorted(exp1["ranked_band_indices_all_202"][:TOP_N_CANDIDATES])
-        cands_vnir = [b for b in cands_all if float(bands_df.loc[b, "center_nm"]) <= 1000.0]
+        cands_vnir = [b for b in cands_all if str(bands_df.loc[b, "detector"]) == "VNIR"]
 
         state["selected_3band_sets"]["Optimal 3-Band (VNIR+SWIR)"] = beam_search_3bands(
             X_bt, y_bt, X_bv, y_bv, X_vt, y_vt, X_val, y_val, cands_all, bands_df, "VNIR+SWIR"

@@ -1,0 +1,17 @@
+{
+  "probe": "eval_intersection_k20_scaling",
+  "model": "lgbm",
+  "cores": 32,
+  "k": 20,
+  "band_source": "beam_vnir_only_k20_seed42.json:results_by_k[20]",
+  "params_json": "results/roihu/tune_intersection/lgbm_beam_vnir_only_k20_tuned.json",
+  "probe_trees": 100,
+  "full_trees": 650,
+  "scale_factor": 6.5,
+  "load_sec": 2.23,
+  "fit_sec": 94.55,
+  "eval_sec": 13.19,
+  "probe_total_sec": 107.74,
+  "est_full_eval_min": 11.67,
+  "val_macro_f1_probe": 0.4271
+}

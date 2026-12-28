@@ -266,7 +266,11 @@ def plot_exp4(exp2: dict, exp4: dict) -> None:
     for fwhm, ls, lw, alpha, _ in styles:
         sigma = fwhm / FWHM_TO_SIGMA
         for b_i, cwl in enumerate(cwls):
-            ax.plot(wl_grid, np.exp(-0.5 * ((wl_grid - cwl) / sigma) ** 2), color=colors[b_i], linestyle=ls, linewidth=lw, alpha=alpha)
+            resp = np.where(wl_grid <= 1000.0, np.exp(-0.5 * ((wl_grid - cwl) / sigma) ** 2), 0.0)
+            ax.plot(wl_grid, resp, color=colors[b_i], linestyle=ls, linewidth=lw, alpha=alpha)
+
+    ax.axvline(1000.0, color="#333333", linestyle="--", linewidth=1.6, alpha=0.85, label="Si-CMOS cutoff (1,000 nm)")
+    ax.text(1004.0, 0.56, "Si-CMOS\ncutoff\n(1,000 nm)", fontsize=8.8, color="#333333", va="center")
 
     band_handles = [Line2D([0], [0], color=colors[i], linewidth=2.6, label=band_labels[i]) for i in range(3)]
     style_handles = [Line2D([0], [0], color="black", linestyle=ls, linewidth=lw, label=flabel) for _, ls, lw, _, flabel in styles]

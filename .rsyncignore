@@ -1,0 +1,27 @@
+.git/
+.vs/
+__pycache__/
+*.pyc
+.venv/
+.rsyncignore
+
+# spectral_earth repo
+/ref_spectral_earth/
+
+# Local big data — do NOT upload
+data/enmap_eurocrops.tar.gz
+data/enmap_eurocrops/
+
+# Local-only plots & Roihu-generated outputs
+/figures/
+/results/
+/logs/
+
+
+# Remote-only / outputs — do NOT overwrite
+*.npz
+
+#Pointless
+.gitignore
+README.md
+requirements.txt

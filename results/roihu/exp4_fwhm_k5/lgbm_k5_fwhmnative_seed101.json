@@ -1,0 +1,116 @@
+{
+  "experiment": "exp4_fwhm",
+  "fwhm_arg": "native",
+  "fwhm_label": "Native (~8.6 nm)",
+  "fwhm_nm": 8.64,
+  "model": "lgbm",
+  "seed": 101,
+  "train_size": 3631080,
+  "requested_train_size": 0,
+  "val_size": 516652,
+  "test_size": 1050536,
+  "n_jobs": 16,
+  "selected_band_indices": [
+    5,
+    53,
+    57,
+    76,
+    99
+  ],
+  "center_wavelengths_nm": [
+    444.549,
+    706.401,
+    734.431,
+    879.442,
+    993.083
+  ],
+  "native_fwhms_nm": [
+    6.06076,
+    8.1281,
+    8.46592,
+    9.90551,
+    10.6375
+  ],
+  "mean_native_fwhm_nm": 8.64,
+  "si_cmos_cutoff_nm": 1000.0,
+  "filter_details": [
+    {
+      "center_nm": 444.549,
+      "native_fwhm_nm": 6.06076,
+      "effective_fwhm_nm": 6.06076,
+      "n_contributing_bands": 1
+    },
+    {
+      "center_nm": 706.401,
+      "native_fwhm_nm": 8.1281,
+      "effective_fwhm_nm": 8.1281,
+      "n_contributing_bands": 1
+    },
+    {
+      "center_nm": 734.431,
+      "native_fwhm_nm": 8.46592,
+      "effective_fwhm_nm": 8.46592,
+      "n_contributing_bands": 1
+    },
+    {
+      "center_nm": 879.442,
+      "native_fwhm_nm": 9.90551,
+      "effective_fwhm_nm": 9.90551,
+      "n_contributing_bands": 1
+    },
+    {
+      "center_nm": 993.083,
+      "native_fwhm_nm": 10.6375,
+      "effective_fwhm_nm": 10.6375,
+      "n_contributing_bands": 1
+    }
+  ],
+  "params_json": "results/roihu/tune_intersection/lgbm_beam_vnir_only_k5_tuned.json",
+  "params_override": {
+    "n_estimators": 650,
+    "learning_rate": 0.0405,
+    "num_leaves": 195,
+    "min_child_samples": 28,
+    "colsample_bytree": 0.979,
+    "subsample": 0.93
+  },
+  "class_names": [
+    "lolium_ryegrass",
+    "grain_maize_corn_popcorn",
+    "clover",
+    "triticale",
+    "alfalfa_lucerne",
+    "vineyards_wine_vine_rebland_grapes",
+    "walnuts",
+    "olive_plantations",
+    "almond",
+    "sunflower",
+    "cotton",
+    "orchards_fruits",
+    "legumes_dried_pulses_protein_crops",
+    "soy_soybeans",
+    "other_dry_pulses"
+  ],
+  "train_eval_sec": 633.43,
+  "val_macro_f1": 0.3553337062687881,
+  "val_oa": 0.5217961025990415,
+  "test_macro_f1": 0.3572243539286854,
+  "test_oa": 0.4782701401951004,
+  "test_per_class_f1": [
+    0.2166510872396831,
+    0.7293482615616168,
+    0.23443945366211386,
+    0.2751454574765876,
+    0.2546506531077409,
+    0.5256729998941942,
+    0.3546914338718032,
+    0.6217879353603577,
+    0.1544525162872225,
+    0.5277735441802222,
+    0.45438829545247755,
+    0.3786804134860624,
+    0.1883961847009033,
+    0.32806615004978573,
+    0.11422092259951065
+  ]
+}

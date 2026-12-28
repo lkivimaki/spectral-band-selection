@@ -1,0 +1,720 @@
+{
+  "experiment": "exp5_spatial_error_analysis",
+  "mode": "roihu_preds",
+  "preds_dir": "results\\roihu\\exp5",
+  "train_size": 3631080,
+  "seed": 42,
+  "selected_3band_source": "beam_vnir_only_k20_seed42.json:results_by_k[3]",
+  "selected_3band_indices": [
+    54,
+    57,
+    74
+  ],
+  "selected_3band_wavelengths_nm": [
+    713.307,
+    734.431,
+    863.455
+  ],
+  "models_evaluated": [
+    "202_band_lgbm",
+    "3_band_lgbm",
+    "202_band_rf",
+    "3_band_rf"
+  ],
+  "total_test_patches": 360,
+  "total_valid_test_pixels": 1050536,
+  "runtime_sec": 10.0,
+  "border_vs_interior": {
+    "202_band_lgbm": {
+      "test_macro_f1": 0.5517,
+      "test_oa": 0.678,
+      "border_correct": 233621,
+      "border_total": 426171,
+      "interior_correct": 478676,
+      "interior_total": 624365,
+      "border_share_pct": 40.57,
+      "border_accuracy": 0.5482,
+      "interior_accuracy": 0.7667,
+      "interior_minus_border_pp": 21.85,
+      "per_class": [
+        {
+          "class_idx": 0,
+          "class_name": "lolium_ryegrass",
+          "border_total": 10300,
+          "interior_total": 8101,
+          "border_share_pct": 55.98,
+          "border_accuracy": 0.6166,
+          "interior_accuracy": 0.6124,
+          "interior_minus_border_pp": -0.42
+        },
+        {
+          "class_idx": 1,
+          "class_name": "grain_maize_corn_popcorn",
+          "border_total": 84693,
+          "interior_total": 134845,
+          "border_share_pct": 38.58,
+          "border_accuracy": 0.6265,
+          "interior_accuracy": 0.834,
+          "interior_minus_border_pp": 20.74
+        },
+        {
+          "class_idx": 2,
+          "class_name": "clover",
+          "border_total": 8207,
+          "interior_total": 10770,
+          "border_share_pct": 43.25,
+          "border_accuracy": 0.3436,
+          "interior_accuracy": 0.5038,
+          "interior_minus_border_pp": 16.02
+        },
+        {
+          "class_idx": 3,
+          "class_name": "triticale",
+          "border_total": 7917,
+          "interior_total": 10524,
+          "border_share_pct": 42.93,
+          "border_accuracy": 0.552,
+          "interior_accuracy": 0.7313,
+          "interior_minus_border_pp": 17.93
+        },
+        {
+          "class_idx": 4,
+          "class_name": "alfalfa_lucerne",
+          "border_total": 29810,
+          "interior_total": 30845,
+          "border_share_pct": 49.15,
+          "border_accuracy": 0.3601,
+          "interior_accuracy": 0.5199,
+          "interior_minus_border_pp": 15.98
+        },
+        {
+          "class_idx": 5,
+          "class_name": "vineyards_wine_vine_rebland_grapes",
+          "border_total": 77121,
+          "interior_total": 119851,
+          "border_share_pct": 39.15,
+          "border_accuracy": 0.5049,
+          "interior_accuracy": 0.7837,
+          "interior_minus_border_pp": 27.88
+        },
+        {
+          "class_idx": 6,
+          "class_name": "walnuts",
+          "border_total": 13021,
+          "interior_total": 12708,
+          "border_share_pct": 50.61,
+          "border_accuracy": 0.7633,
+          "interior_accuracy": 0.9135,
+          "interior_minus_border_pp": 15.02
+        },
+        {
+          "class_idx": 7,
+          "class_name": "olive_plantations",
+          "border_total": 69087,
+          "interior_total": 118018,
+          "border_share_pct": 36.92,
+          "border_accuracy": 0.6741,
+          "interior_accuracy": 0.8992,
+          "interior_minus_border_pp": 22.52
+        },
+        {
+          "class_idx": 8,
+          "class_name": "almond",
+          "border_total": 11178,
+          "interior_total": 13705,
+          "border_share_pct": 44.92,
+          "border_accuracy": 0.4843,
+          "interior_accuracy": 0.5947,
+          "interior_minus_border_pp": 11.04
+        },
+        {
+          "class_idx": 9,
+          "class_name": "sunflower",
+          "border_total": 60928,
+          "interior_total": 96641,
+          "border_share_pct": 38.67,
+          "border_accuracy": 0.4698,
+          "interior_accuracy": 0.698,
+          "interior_minus_border_pp": 22.83
+        },
+        {
+          "class_idx": 10,
+          "class_name": "cotton",
+          "border_total": 6047,
+          "interior_total": 12942,
+          "border_share_pct": 31.84,
+          "border_accuracy": 0.7003,
+          "interior_accuracy": 0.8917,
+          "interior_minus_border_pp": 19.14
+        },
+        {
+          "class_idx": 11,
+          "class_name": "orchards_fruits",
+          "border_total": 16189,
+          "interior_total": 21268,
+          "border_share_pct": 43.22,
+          "border_accuracy": 0.6556,
+          "interior_accuracy": 0.8222,
+          "interior_minus_border_pp": 16.66
+        },
+        {
+          "class_idx": 12,
+          "class_name": "legumes_dried_pulses_protein_crops",
+          "border_total": 12176,
+          "interior_total": 12421,
+          "border_share_pct": 49.5,
+          "border_accuracy": 0.3494,
+          "interior_accuracy": 0.3712,
+          "interior_minus_border_pp": 2.19
+        },
+        {
+          "class_idx": 13,
+          "class_name": "soy_soybeans",
+          "border_total": 11348,
+          "interior_total": 12806,
+          "border_share_pct": 46.98,
+          "border_accuracy": 0.5283,
+          "interior_accuracy": 0.6932,
+          "interior_minus_border_pp": 16.49
+        },
+        {
+          "class_idx": 14,
+          "class_name": "other_dry_pulses",
+          "border_total": 8149,
+          "interior_total": 8920,
+          "border_share_pct": 47.74,
+          "border_accuracy": 0.2092,
+          "interior_accuracy": 0.2594,
+          "interior_minus_border_pp": 5.02
+        }
+      ]
+    },
+    "3_band_lgbm": {
+      "test_macro_f1": 0.2778,
+      "test_oa": 0.4094,
+      "border_correct": 136825,
+      "border_total": 426171,
+      "interior_correct": 293263,
+      "interior_total": 624365,
+      "border_share_pct": 40.57,
+      "border_accuracy": 0.3211,
+      "interior_accuracy": 0.4697,
+      "interior_minus_border_pp": 14.86,
+      "per_class": [
+        {
+          "class_idx": 0,
+          "class_name": "lolium_ryegrass",
+          "border_total": 10300,
+          "interior_total": 8101,
+          "border_share_pct": 55.98,
+          "border_accuracy": 0.1728,
+          "interior_accuracy": 0.1613,
+          "interior_minus_border_pp": -1.15
+        },
+        {
+          "class_idx": 1,
+          "class_name": "grain_maize_corn_popcorn",
+          "border_total": 84693,
+          "interior_total": 134845,
+          "border_share_pct": 38.58,
+          "border_accuracy": 0.4514,
+          "interior_accuracy": 0.6436,
+          "interior_minus_border_pp": 19.22
+        },
+        {
+          "class_idx": 2,
+          "class_name": "clover",
+          "border_total": 8207,
+          "interior_total": 10770,
+          "border_share_pct": 43.25,
+          "border_accuracy": 0.057,
+          "interior_accuracy": 0.0981,
+          "interior_minus_border_pp": 4.11
+        },
+        {
+          "class_idx": 3,
+          "class_name": "triticale",
+          "border_total": 7917,
+          "interior_total": 10524,
+          "border_share_pct": 42.93,
+          "border_accuracy": 0.4551,
+          "interior_accuracy": 0.6401,
+          "interior_minus_border_pp": 18.5
+        },
+        {
+          "class_idx": 4,
+          "class_name": "alfalfa_lucerne",
+          "border_total": 29810,
+          "interior_total": 30845,
+          "border_share_pct": 49.15,
+          "border_accuracy": 0.1543,
+          "interior_accuracy": 0.2051,
+          "interior_minus_border_pp": 5.08
+        },
+        {
+          "class_idx": 5,
+          "class_name": "vineyards_wine_vine_rebland_grapes",
+          "border_total": 77121,
+          "interior_total": 119851,
+          "border_share_pct": 39.15,
+          "border_accuracy": 0.3264,
+          "interior_accuracy": 0.4765,
+          "interior_minus_border_pp": 15.01
+        },
+        {
+          "class_idx": 6,
+          "class_name": "walnuts",
+          "border_total": 13021,
+          "interior_total": 12708,
+          "border_share_pct": 50.61,
+          "border_accuracy": 0.4038,
+          "interior_accuracy": 0.6869,
+          "interior_minus_border_pp": 28.31
+        },
+        {
+          "class_idx": 7,
+          "class_name": "olive_plantations",
+          "border_total": 69087,
+          "interior_total": 118018,
+          "border_share_pct": 36.92,
+          "border_accuracy": 0.4231,
+          "interior_accuracy": 0.5233,
+          "interior_minus_border_pp": 10.02
+        },
+        {
+          "class_idx": 8,
+          "class_name": "almond",
+          "border_total": 11178,
+          "interior_total": 13705,
+          "border_share_pct": 44.92,
+          "border_accuracy": 0.1788,
+          "interior_accuracy": 0.1425,
+          "interior_minus_border_pp": -3.63
+        },
+        {
+          "class_idx": 9,
+          "class_name": "sunflower",
+          "border_total": 60928,
+          "interior_total": 96641,
+          "border_share_pct": 38.67,
+          "border_accuracy": 0.2081,
+          "interior_accuracy": 0.3648,
+          "interior_minus_border_pp": 15.67
+        },
+        {
+          "class_idx": 10,
+          "class_name": "cotton",
+          "border_total": 6047,
+          "interior_total": 12942,
+          "border_share_pct": 31.84,
+          "border_accuracy": 0.3637,
+          "interior_accuracy": 0.5196,
+          "interior_minus_border_pp": 15.6
+        },
+        {
+          "class_idx": 11,
+          "class_name": "orchards_fruits",
+          "border_total": 16189,
+          "interior_total": 21268,
+          "border_share_pct": 43.22,
+          "border_accuracy": 0.2381,
+          "interior_accuracy": 0.4279,
+          "interior_minus_border_pp": 18.98
+        },
+        {
+          "class_idx": 12,
+          "class_name": "legumes_dried_pulses_protein_crops",
+          "border_total": 12176,
+          "interior_total": 12421,
+          "border_share_pct": 49.5,
+          "border_accuracy": 0.2344,
+          "interior_accuracy": 0.2354,
+          "interior_minus_border_pp": 0.1
+        },
+        {
+          "class_idx": 13,
+          "class_name": "soy_soybeans",
+          "border_total": 11348,
+          "interior_total": 12806,
+          "border_share_pct": 46.98,
+          "border_accuracy": 0.4003,
+          "interior_accuracy": 0.5433,
+          "interior_minus_border_pp": 14.3
+        },
+        {
+          "class_idx": 14,
+          "class_name": "other_dry_pulses",
+          "border_total": 8149,
+          "interior_total": 8920,
+          "border_share_pct": 47.74,
+          "border_accuracy": 0.0432,
+          "interior_accuracy": 0.059,
+          "interior_minus_border_pp": 1.58
+        }
+      ]
+    },
+    "202_band_rf": {
+      "test_macro_f1": 0.5118,
+      "test_oa": 0.6882,
+      "border_correct": 248019,
+      "border_total": 426171,
+      "interior_correct": 474994,
+      "interior_total": 624365,
+      "border_share_pct": 40.57,
+      "border_accuracy": 0.582,
+      "interior_accuracy": 0.7608,
+      "interior_minus_border_pp": 17.88,
+      "per_class": [
+        {
+          "class_idx": 0,
+          "class_name": "lolium_ryegrass",
+          "border_total": 10300,
+          "interior_total": 8101,
+          "border_share_pct": 55.98,
+          "border_accuracy": 0.4352,
+          "interior_accuracy": 0.4456,
+          "interior_minus_border_pp": 1.04
+        },
+        {
+          "class_idx": 1,
+          "class_name": "grain_maize_corn_popcorn",
+          "border_total": 84693,
+          "interior_total": 134845,
+          "border_share_pct": 38.58,
+          "border_accuracy": 0.8119,
+          "interior_accuracy": 0.9016,
+          "interior_minus_border_pp": 8.98
+        },
+        {
+          "class_idx": 2,
+          "class_name": "clover",
+          "border_total": 8207,
+          "interior_total": 10770,
+          "border_share_pct": 43.25,
+          "border_accuracy": 0.1768,
+          "interior_accuracy": 0.2941,
+          "interior_minus_border_pp": 11.73
+        },
+        {
+          "class_idx": 3,
+          "class_name": "triticale",
+          "border_total": 7917,
+          "interior_total": 10524,
+          "border_share_pct": 42.93,
+          "border_accuracy": 0.2169,
+          "interior_accuracy": 0.3449,
+          "interior_minus_border_pp": 12.81
+        },
+        {
+          "class_idx": 4,
+          "class_name": "alfalfa_lucerne",
+          "border_total": 29810,
+          "interior_total": 30845,
+          "border_share_pct": 49.15,
+          "border_accuracy": 0.3533,
+          "interior_accuracy": 0.508,
+          "interior_minus_border_pp": 15.47
+        },
+        {
+          "class_idx": 5,
+          "class_name": "vineyards_wine_vine_rebland_grapes",
+          "border_total": 77121,
+          "interior_total": 119851,
+          "border_share_pct": 39.15,
+          "border_accuracy": 0.677,
+          "interior_accuracy": 0.8684,
+          "interior_minus_border_pp": 19.14
+        },
+        {
+          "class_idx": 6,
+          "class_name": "walnuts",
+          "border_total": 13021,
+          "interior_total": 12708,
+          "border_share_pct": 50.61,
+          "border_accuracy": 0.5144,
+          "interior_accuracy": 0.7686,
+          "interior_minus_border_pp": 25.42
+        },
+        {
+          "class_idx": 7,
+          "class_name": "olive_plantations",
+          "border_total": 69087,
+          "interior_total": 118018,
+          "border_share_pct": 36.92,
+          "border_accuracy": 0.7619,
+          "interior_accuracy": 0.9028,
+          "interior_minus_border_pp": 14.09
+        },
+        {
+          "class_idx": 8,
+          "class_name": "almond",
+          "border_total": 11178,
+          "interior_total": 13705,
+          "border_share_pct": 44.92,
+          "border_accuracy": 0.0782,
+          "interior_accuracy": 0.2144,
+          "interior_minus_border_pp": 13.63
+        },
+        {
+          "class_idx": 9,
+          "class_name": "sunflower",
+          "border_total": 60928,
+          "interior_total": 96641,
+          "border_share_pct": 38.67,
+          "border_accuracy": 0.5575,
+          "interior_accuracy": 0.7563,
+          "interior_minus_border_pp": 19.88
+        },
+        {
+          "class_idx": 10,
+          "class_name": "cotton",
+          "border_total": 6047,
+          "interior_total": 12942,
+          "border_share_pct": 31.84,
+          "border_accuracy": 0.442,
+          "interior_accuracy": 0.6287,
+          "interior_minus_border_pp": 18.66
+        },
+        {
+          "class_idx": 11,
+          "class_name": "orchards_fruits",
+          "border_total": 16189,
+          "interior_total": 21268,
+          "border_share_pct": 43.22,
+          "border_accuracy": 0.3726,
+          "interior_accuracy": 0.6266,
+          "interior_minus_border_pp": 25.4
+        },
+        {
+          "class_idx": 12,
+          "class_name": "legumes_dried_pulses_protein_crops",
+          "border_total": 12176,
+          "interior_total": 12421,
+          "border_share_pct": 49.5,
+          "border_accuracy": 0.2185,
+          "interior_accuracy": 0.2522,
+          "interior_minus_border_pp": 3.38
+        },
+        {
+          "class_idx": 13,
+          "class_name": "soy_soybeans",
+          "border_total": 11348,
+          "interior_total": 12806,
+          "border_share_pct": 46.98,
+          "border_accuracy": 0.2626,
+          "interior_accuracy": 0.4438,
+          "interior_minus_border_pp": 18.12
+        },
+        {
+          "class_idx": 14,
+          "class_name": "other_dry_pulses",
+          "border_total": 8149,
+          "interior_total": 8920,
+          "border_share_pct": 47.74,
+          "border_accuracy": 0.0421,
+          "interior_accuracy": 0.0709,
+          "interior_minus_border_pp": 2.88
+        }
+      ]
+    },
+    "3_band_rf": {
+      "test_macro_f1": 0.2862,
+      "test_oa": 0.4544,
+      "border_correct": 155157,
+      "border_total": 426171,
+      "interior_correct": 322248,
+      "interior_total": 624365,
+      "border_share_pct": 40.57,
+      "border_accuracy": 0.3641,
+      "interior_accuracy": 0.5161,
+      "interior_minus_border_pp": 15.2,
+      "per_class": [
+        {
+          "class_idx": 0,
+          "class_name": "lolium_ryegrass",
+          "border_total": 10300,
+          "interior_total": 8101,
+          "border_share_pct": 55.98,
+          "border_accuracy": 0.1286,
+          "interior_accuracy": 0.1063,
+          "interior_minus_border_pp": -2.24
+        },
+        {
+          "class_idx": 1,
+          "class_name": "grain_maize_corn_popcorn",
+          "border_total": 84693,
+          "interior_total": 134845,
+          "border_share_pct": 38.58,
+          "border_accuracy": 0.5185,
+          "interior_accuracy": 0.6966,
+          "interior_minus_border_pp": 17.81
+        },
+        {
+          "class_idx": 2,
+          "class_name": "clover",
+          "border_total": 8207,
+          "interior_total": 10770,
+          "border_share_pct": 43.25,
+          "border_accuracy": 0.058,
+          "interior_accuracy": 0.0825,
+          "interior_minus_border_pp": 2.45
+        },
+        {
+          "class_idx": 3,
+          "class_name": "triticale",
+          "border_total": 7917,
+          "interior_total": 10524,
+          "border_share_pct": 42.93,
+          "border_accuracy": 0.2515,
+          "interior_accuracy": 0.3685,
+          "interior_minus_border_pp": 11.7
+        },
+        {
+          "class_idx": 4,
+          "class_name": "alfalfa_lucerne",
+          "border_total": 29810,
+          "interior_total": 30845,
+          "border_share_pct": 49.15,
+          "border_accuracy": 0.1884,
+          "interior_accuracy": 0.2546,
+          "interior_minus_border_pp": 6.62
+        },
+        {
+          "class_idx": 5,
+          "class_name": "vineyards_wine_vine_rebland_grapes",
+          "border_total": 77121,
+          "interior_total": 119851,
+          "border_share_pct": 39.15,
+          "border_accuracy": 0.3918,
+          "interior_accuracy": 0.5437,
+          "interior_minus_border_pp": 15.18
+        },
+        {
+          "class_idx": 6,
+          "class_name": "walnuts",
+          "border_total": 13021,
+          "interior_total": 12708,
+          "border_share_pct": 50.61,
+          "border_accuracy": 0.3205,
+          "interior_accuracy": 0.5931,
+          "interior_minus_border_pp": 27.26
+        },
+        {
+          "class_idx": 7,
+          "class_name": "olive_plantations",
+          "border_total": 69087,
+          "interior_total": 118018,
+          "border_share_pct": 36.92,
+          "border_accuracy": 0.5297,
+          "interior_accuracy": 0.61,
+          "interior_minus_border_pp": 8.03
+        },
+        {
+          "class_idx": 8,
+          "class_name": "almond",
+          "border_total": 11178,
+          "interior_total": 13705,
+          "border_share_pct": 44.92,
+          "border_accuracy": 0.0933,
+          "interior_accuracy": 0.0636,
+          "interior_minus_border_pp": -2.98
+        },
+        {
+          "class_idx": 9,
+          "class_name": "sunflower",
+          "border_total": 60928,
+          "interior_total": 96641,
+          "border_share_pct": 38.67,
+          "border_accuracy": 0.2934,
+          "interior_accuracy": 0.4747,
+          "interior_minus_border_pp": 18.12
+        },
+        {
+          "class_idx": 10,
+          "class_name": "cotton",
+          "border_total": 6047,
+          "interior_total": 12942,
+          "border_share_pct": 31.84,
+          "border_accuracy": 0.2709,
+          "interior_accuracy": 0.4363,
+          "interior_minus_border_pp": 16.54
+        },
+        {
+          "class_idx": 11,
+          "class_name": "orchards_fruits",
+          "border_total": 16189,
+          "interior_total": 21268,
+          "border_share_pct": 43.22,
+          "border_accuracy": 0.2322,
+          "interior_accuracy": 0.4019,
+          "interior_minus_border_pp": 16.97
+        },
+        {
+          "class_idx": 12,
+          "class_name": "legumes_dried_pulses_protein_crops",
+          "border_total": 12176,
+          "interior_total": 12421,
+          "border_share_pct": 49.5,
+          "border_accuracy": 0.182,
+          "interior_accuracy": 0.1873,
+          "interior_minus_border_pp": 0.53
+        },
+        {
+          "class_idx": 13,
+          "class_name": "soy_soybeans",
+          "border_total": 11348,
+          "interior_total": 12806,
+          "border_share_pct": 46.98,
+          "border_accuracy": 0.346,
+          "interior_accuracy": 0.4975,
+          "interior_minus_border_pp": 15.15
+        },
+        {
+          "class_idx": 14,
+          "class_name": "other_dry_pulses",
+          "border_total": 8149,
+          "interior_total": 8920,
+          "border_share_pct": 47.74,
+          "border_accuracy": 0.0479,
+          "interior_accuracy": 0.0576,
+          "interior_minus_border_pp": 0.98
+        }
+      ]
+    }
+  },
+  "plotted_patches": [
+    {
+      "rel": "0001548/08644.tif",
+      "n_valid": 6362,
+      "n_border": 3505,
+      "n_interior": 2857,
+      "n_classes": 5,
+      "acc_202_band_lgbm": 0.648538195535995,
+      "acc_3_band_lgbm": 0.3684375982395473,
+      "acc_202_band_rf": 0.7048098082364036,
+      "acc_3_band_rf": 0.4657340458975165
+    },
+    {
+      "rel": "0000947/04629.tif",
+      "n_valid": 5230,
+      "n_border": 1964,
+      "n_interior": 3266,
+      "n_classes": 5,
+      "acc_202_band_lgbm": 0.7762906309751434,
+      "acc_3_band_lgbm": 0.7225621414913957,
+      "acc_202_band_rf": 0.8493307839388146,
+      "acc_3_band_rf": 0.7451242829827915
+    },
+    {
+      "rel": "0000930/04629.tif",
+      "n_valid": 7757,
+      "n_border": 2406,
+      "n_interior": 5351,
+      "n_classes": 5,
+      "acc_202_band_lgbm": 0.8501998195178548,
+      "acc_3_band_lgbm": 0.6697176743586438,
+      "acc_202_band_rf": 0.9080830217867732,
+      "acc_3_band_rf": 0.7085213355678742
+    }
+  ]
+}

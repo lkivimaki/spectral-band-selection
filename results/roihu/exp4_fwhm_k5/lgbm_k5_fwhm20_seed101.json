@@ -1,0 +1,141 @@
+{
+  "experiment": "exp4_fwhm",
+  "fwhm_arg": "20",
+  "fwhm_label": "20 nm",
+  "fwhm_nm": 20.0,
+  "model": "lgbm",
+  "seed": 101,
+  "train_size": 3631080,
+  "requested_train_size": 0,
+  "val_size": 516652,
+  "test_size": 1050536,
+  "n_jobs": 16,
+  "selected_band_indices": [
+    5,
+    53,
+    57,
+    76,
+    99
+  ],
+  "center_wavelengths_nm": [
+    444.549,
+    706.401,
+    734.431,
+    879.442,
+    993.083
+  ],
+  "native_fwhms_nm": [
+    6.06076,
+    8.1281,
+    8.46592,
+    9.90551,
+    10.6375
+  ],
+  "mean_native_fwhm_nm": 8.64,
+  "si_cmos_cutoff_nm": 1000.0,
+  "filter_details": [
+    {
+      "center_nm": 444.549,
+      "native_fwhm_nm": 6.06076,
+      "kernel_fwhm_nm": 19.06,
+      "effective_fwhm_nm": 20.0,
+      "n_contributing_bands": 8,
+      "wavelength_span_nm": [
+        429.294,
+        463.584
+      ]
+    },
+    {
+      "center_nm": 706.401,
+      "native_fwhm_nm": 8.1281,
+      "kernel_fwhm_nm": 18.274,
+      "effective_fwhm_nm": 20.0,
+      "n_contributing_bands": 5,
+      "wavelength_span_nm": [
+        692.804,
+        720.282
+      ]
+    },
+    {
+      "center_nm": 734.431,
+      "native_fwhm_nm": 8.46592,
+      "kernel_fwhm_nm": 18.12,
+      "effective_fwhm_nm": 20.0,
+      "n_contributing_bands": 5,
+      "wavelength_span_nm": [
+        720.282,
+        748.833
+      ]
+    },
+    {
+      "center_nm": 879.442,
+      "native_fwhm_nm": 9.90551,
+      "kernel_fwhm_nm": 17.375,
+      "effective_fwhm_nm": 20.0,
+      "n_contributing_bands": 5,
+      "wavelength_span_nm": [
+        863.455,
+        895.537
+      ]
+    },
+    {
+      "center_nm": 993.083,
+      "native_fwhm_nm": 10.6375,
+      "kernel_fwhm_nm": 16.936,
+      "effective_fwhm_nm": 20.0,
+      "n_contributing_bands": 3,
+      "wavelength_span_nm": [
+        976.783,
+        993.083
+      ]
+    }
+  ],
+  "params_json": "results/roihu/tune_intersection/lgbm_beam_vnir_only_k5_tuned.json",
+  "params_override": {
+    "n_estimators": 650,
+    "learning_rate": 0.0405,
+    "num_leaves": 195,
+    "min_child_samples": 28,
+    "colsample_bytree": 0.979,
+    "subsample": 0.93
+  },
+  "class_names": [
+    "lolium_ryegrass",
+    "grain_maize_corn_popcorn",
+    "clover",
+    "triticale",
+    "alfalfa_lucerne",
+    "vineyards_wine_vine_rebland_grapes",
+    "walnuts",
+    "olive_plantations",
+    "almond",
+    "sunflower",
+    "cotton",
+    "orchards_fruits",
+    "legumes_dried_pulses_protein_crops",
+    "soy_soybeans",
+    "other_dry_pulses"
+  ],
+  "train_eval_sec": 322.29,
+  "val_macro_f1": 0.3520124494295291,
+  "val_oa": 0.5207838157986421,
+  "test_macro_f1": 0.3568255879704521,
+  "test_oa": 0.4847563529474478,
+  "test_per_class_f1": [
+    0.20837307896131427,
+    0.7393133178378117,
+    0.23525960692285128,
+    0.26925360167957724,
+    0.26586432297852497,
+    0.5464195043795319,
+    0.3438258404017589,
+    0.6286557258320644,
+    0.155649019167175,
+    0.5204524018334353,
+    0.4462037637897469,
+    0.3610928449821192,
+    0.19317669455438105,
+    0.33236774344569286,
+    0.10647635279079676
+  ]
+}

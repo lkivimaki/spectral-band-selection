@@ -1,0 +1,577 @@
+{
+  "experiment": "tune_k3",
+  "model": "lgbm",
+  "band_indices": [
+    29,
+    47,
+    71
+  ],
+  "center_wavelengths_nm": [
+    560.947,
+    666.435,
+    839.731
+  ],
+  "train_size": 300000,
+  "requested_train_size": 300000,
+  "val_size": 516652,
+  "seed": 42,
+  "n_jobs": 8,
+  "n_trials_requested": 35,
+  "total_trials_planned": 36,
+  "trial0_note": "Mirrors utils.py k=202 Trial 25 defaults (colsample_bytree 0.771 -> equivalent 2/3 choice 0.67).",
+  "trial0_val_macro_f1": 0.20740191129819102,
+  "best_trial": 25,
+  "best_val_macro_f1": 0.22405780986075377,
+  "best_val_oa": 0.3315326370555035,
+  "best_params": {
+    "n_estimators": 450,
+    "learning_rate": 0.0216,
+    "num_leaves": 85,
+    "min_child_samples": 20,
+    "colsample_bytree": 1.0,
+    "subsample": 0.822
+  },
+  "elapsed_sec": 2478.07,
+  "trials": [
+    {
+      "trial": 0,
+      "is_default": true,
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.0367,
+        "num_leaves": 208,
+        "min_child_samples": 169,
+        "colsample_bytree": 0.67,
+        "subsample": 0.731
+      },
+      "val_macro_f1": 0.20740191129819102,
+      "val_oa": 0.3018376005512415,
+      "fit_eval_sec": 164.39
+    },
+    {
+      "trial": 1,
+      "is_default": false,
+      "params": {
+        "n_estimators": 350,
+        "learning_rate": 0.1358,
+        "num_leaves": 228,
+        "min_child_samples": 188,
+        "colsample_bytree": 0.67,
+        "subsample": 0.717
+      },
+      "val_macro_f1": 0.19908746127983548,
+      "val_oa": 0.28828495776654306,
+      "fit_eval_sec": 116.55
+    },
+    {
+      "trial": 2,
+      "is_default": false,
+      "params": {
+        "n_estimators": 600,
+        "learning_rate": 0.0671,
+        "num_leaves": 222,
+        "min_child_samples": 25,
+        "colsample_bytree": 0.67,
+        "subsample": 0.764
+      },
+      "val_macro_f1": 0.1991438646870845,
+      "val_oa": 0.29534386782592537,
+      "fit_eval_sec": 222.53
+    },
+    {
+      "trial": 3,
+      "is_default": false,
+      "params": {
+        "n_estimators": 250,
+        "learning_rate": 0.0289,
+        "num_leaves": 113,
+        "min_child_samples": 167,
+        "colsample_bytree": 0.67,
+        "subsample": 0.884
+      },
+      "val_macro_f1": 0.21523817757568128,
+      "val_oa": 0.317782569311645,
+      "fit_eval_sec": 40.1
+    },
+    {
+      "trial": 4,
+      "is_default": false,
+      "params": {
+        "n_estimators": 250,
+        "learning_rate": 0.036,
+        "num_leaves": 129,
+        "min_child_samples": 148,
+        "colsample_bytree": 0.67,
+        "subsample": 0.854
+      },
+      "val_macro_f1": 0.21438241146925316,
+      "val_oa": 0.31593993635948375,
+      "fit_eval_sec": 43.1
+    },
+    {
+      "trial": 5,
+      "is_default": false,
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.022,
+        "num_leaves": 195,
+        "min_child_samples": 67,
+        "colsample_bytree": 1.0,
+        "subsample": 0.99
+      },
+      "val_macro_f1": 0.22052052121410223,
+      "val_oa": 0.32490728769074734,
+      "fit_eval_sec": 100.1
+    },
+    {
+      "trial": 6,
+      "is_default": false,
+      "params": {
+        "n_estimators": 600,
+        "learning_rate": 0.0369,
+        "num_leaves": 57,
+        "min_child_samples": 212,
+        "colsample_bytree": 0.67,
+        "subsample": 0.849
+      },
+      "val_macro_f1": 0.2155888981381878,
+      "val_oa": 0.31741288139792356,
+      "fit_eval_sec": 81.4
+    },
+    {
+      "trial": 7,
+      "is_default": false,
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.125,
+        "num_leaves": 100,
+        "min_child_samples": 206,
+        "colsample_bytree": 1.0,
+        "subsample": 0.864
+      },
+      "val_macro_f1": 0.2155778779854993,
+      "val_oa": 0.31312566292204425,
+      "fit_eval_sec": 29.16
+    },
+    {
+      "trial": 8,
+      "is_default": false,
+      "params": {
+        "n_estimators": 250,
+        "learning_rate": 0.1411,
+        "num_leaves": 240,
+        "min_child_samples": 283,
+        "colsample_bytree": 0.67,
+        "subsample": 0.977
+      },
+      "val_macro_f1": 0.20075144998014682,
+      "val_oa": 0.2901024287141054,
+      "fit_eval_sec": 65.14
+    },
+    {
+      "trial": 9,
+      "is_default": false,
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.0297,
+        "num_leaves": 43,
+        "min_child_samples": 111,
+        "colsample_bytree": 0.67,
+        "subsample": 0.949
+      },
+      "val_macro_f1": 0.21461649156246812,
+      "val_oa": 0.3185703336094702,
+      "fit_eval_sec": 20.28
+    },
+    {
+      "trial": 10,
+      "is_default": false,
+      "params": {
+        "n_estimators": 400,
+        "learning_rate": 0.0216,
+        "num_leaves": 154,
+        "min_child_samples": 102,
+        "colsample_bytree": 1.0,
+        "subsample": 0.996
+      },
+      "val_macro_f1": 0.2212883951547723,
+      "val_oa": 0.3248821256861485,
+      "fit_eval_sec": 72.25
+    },
+    {
+      "trial": 11,
+      "is_default": false,
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.0267,
+        "num_leaves": 103,
+        "min_child_samples": 74,
+        "colsample_bytree": 1.0,
+        "subsample": 0.914
+      },
+      "val_macro_f1": 0.22200933422075408,
+      "val_oa": 0.32633765087525063,
+      "fit_eval_sec": 63.43
+    },
+    {
+      "trial": 12,
+      "is_default": false,
+      "params": {
+        "n_estimators": 400,
+        "learning_rate": 0.0222,
+        "num_leaves": 41,
+        "min_child_samples": 30,
+        "colsample_bytree": 1.0,
+        "subsample": 0.913
+      },
+      "val_macro_f1": 0.22259325067641658,
+      "val_oa": 0.3296435511717752,
+      "fit_eval_sec": 34.86
+    },
+    {
+      "trial": 13,
+      "is_default": false,
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.026,
+        "num_leaves": 84,
+        "min_child_samples": 32,
+        "colsample_bytree": 1.0,
+        "subsample": 0.877
+      },
+      "val_macro_f1": 0.22312923639650237,
+      "val_oa": 0.32979452319936825,
+      "fit_eval_sec": 53.47
+    },
+    {
+      "trial": 14,
+      "is_default": false,
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.0305,
+        "num_leaves": 51,
+        "min_child_samples": 23,
+        "colsample_bytree": 1.0,
+        "subsample": 0.961
+      },
+      "val_macro_f1": 0.22298845453035093,
+      "val_oa": 0.3301061449486308,
+      "fit_eval_sec": 38.13
+    },
+    {
+      "trial": 15,
+      "is_default": false,
+      "params": {
+        "n_estimators": 400,
+        "learning_rate": 0.0471,
+        "num_leaves": 74,
+        "min_child_samples": 49,
+        "colsample_bytree": 1.0,
+        "subsample": 0.818
+      },
+      "val_macro_f1": 0.22172667568985605,
+      "val_oa": 0.3256892453721267,
+      "fit_eval_sec": 43.57
+    },
+    {
+      "trial": 16,
+      "is_default": false,
+      "params": {
+        "n_estimators": 500,
+        "learning_rate": 0.0284,
+        "num_leaves": 164,
+        "min_child_samples": 25,
+        "colsample_bytree": 1.0,
+        "subsample": 0.897
+      },
+      "val_macro_f1": 0.221566113499377,
+      "val_oa": 0.3299493663045919,
+      "fit_eval_sec": 90.98
+    },
+    {
+      "trial": 17,
+      "is_default": false,
+      "params": {
+        "n_estimators": 350,
+        "learning_rate": 0.0207,
+        "num_leaves": 41,
+        "min_child_samples": 131,
+        "colsample_bytree": 1.0,
+        "subsample": 0.916
+      },
+      "val_macro_f1": 0.22118704834485048,
+      "val_oa": 0.3268989571316863,
+      "fit_eval_sec": 34.43
+    },
+    {
+      "trial": 18,
+      "is_default": false,
+      "params": {
+        "n_estimators": 550,
+        "learning_rate": 0.0439,
+        "num_leaves": 118,
+        "min_child_samples": 33,
+        "colsample_bytree": 1.0,
+        "subsample": 0.951
+      },
+      "val_macro_f1": 0.22029685916636943,
+      "val_oa": 0.32710799532373824,
+      "fit_eval_sec": 77.52
+    },
+    {
+      "trial": 19,
+      "is_default": false,
+      "params": {
+        "n_estimators": 550,
+        "learning_rate": 0.0383,
+        "num_leaves": 40,
+        "min_child_samples": 26,
+        "colsample_bytree": 1.0,
+        "subsample": 0.862
+      },
+      "val_macro_f1": 0.22285248514737024,
+      "val_oa": 0.32878804301541464,
+      "fit_eval_sec": 45.51
+    },
+    {
+      "trial": 20,
+      "is_default": false,
+      "params": {
+        "n_estimators": 500,
+        "learning_rate": 0.0515,
+        "num_leaves": 181,
+        "min_child_samples": 21,
+        "colsample_bytree": 1.0,
+        "subsample": 0.948
+      },
+      "val_macro_f1": 0.22038982555620393,
+      "val_oa": 0.3344746560547525,
+      "fit_eval_sec": 79.67
+    },
+    {
+      "trial": 21,
+      "is_default": false,
+      "params": {
+        "n_estimators": 550,
+        "learning_rate": 0.0285,
+        "num_leaves": 33,
+        "min_child_samples": 20,
+        "colsample_bytree": 1.0,
+        "subsample": 0.796
+      },
+      "val_macro_f1": 0.22278576874433983,
+      "val_oa": 0.3288132050200135,
+      "fit_eval_sec": 38.38
+    },
+    {
+      "trial": 22,
+      "is_default": false,
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.038,
+        "num_leaves": 38,
+        "min_child_samples": 106,
+        "colsample_bytree": 1.0,
+        "subsample": 0.891
+      },
+      "val_macro_f1": 0.22173546980288747,
+      "val_oa": 0.325331170691297,
+      "fit_eval_sec": 32.97
+    },
+    {
+      "trial": 23,
+      "is_default": false,
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.0221,
+        "num_leaves": 92,
+        "min_child_samples": 73,
+        "colsample_bytree": 1.0,
+        "subsample": 0.841
+      },
+      "val_macro_f1": 0.22304082086676272,
+      "val_oa": 0.3274002616848478,
+      "fit_eval_sec": 57.83
+    },
+    {
+      "trial": 24,
+      "is_default": false,
+      "params": {
+        "n_estimators": 600,
+        "learning_rate": 0.0317,
+        "num_leaves": 75,
+        "min_child_samples": 34,
+        "colsample_bytree": 1.0,
+        "subsample": 0.959
+      },
+      "val_macro_f1": 0.22302345801008852,
+      "val_oa": 0.32950032129944334,
+      "fit_eval_sec": 56.51
+    },
+    {
+      "trial": 25,
+      "is_default": false,
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.0216,
+        "num_leaves": 85,
+        "min_child_samples": 20,
+        "colsample_bytree": 1.0,
+        "subsample": 0.822
+      },
+      "val_macro_f1": 0.22405780986075377,
+      "val_oa": 0.3315326370555035,
+      "fit_eval_sec": 48.96
+    },
+    {
+      "trial": 26,
+      "is_default": false,
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.0296,
+        "num_leaves": 96,
+        "min_child_samples": 58,
+        "colsample_bytree": 1.0,
+        "subsample": 0.807
+      },
+      "val_macro_f1": 0.22227384160778169,
+      "val_oa": 0.32617313007595056,
+      "fit_eval_sec": 58.33
+    },
+    {
+      "trial": 27,
+      "is_default": false,
+      "params": {
+        "n_estimators": 550,
+        "learning_rate": 0.0241,
+        "num_leaves": 69,
+        "min_child_samples": 90,
+        "colsample_bytree": 1.0,
+        "subsample": 0.899
+      },
+      "val_macro_f1": 0.22274503943727725,
+      "val_oa": 0.3267944380356604,
+      "fit_eval_sec": 57.86
+    },
+    {
+      "trial": 28,
+      "is_default": false,
+      "params": {
+        "n_estimators": 500,
+        "learning_rate": 0.0202,
+        "num_leaves": 72,
+        "min_child_samples": 37,
+        "colsample_bytree": 1.0,
+        "subsample": 0.784
+      },
+      "val_macro_f1": 0.22340645677525947,
+      "val_oa": 0.32895643489234533,
+      "fit_eval_sec": 52.26
+    },
+    {
+      "trial": 29,
+      "is_default": false,
+      "params": {
+        "n_estimators": 350,
+        "learning_rate": 0.0289,
+        "num_leaves": 39,
+        "min_child_samples": 68,
+        "colsample_bytree": 1.0,
+        "subsample": 0.823
+      },
+      "val_macro_f1": 0.22216757453131825,
+      "val_oa": 0.32702476715468054,
+      "fit_eval_sec": 27.99
+    },
+    {
+      "trial": 30,
+      "is_default": false,
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.0288,
+        "num_leaves": 137,
+        "min_child_samples": 47,
+        "colsample_bytree": 1.0,
+        "subsample": 0.763
+      },
+      "val_macro_f1": 0.22070335141918354,
+      "val_oa": 0.3245917948638542,
+      "fit_eval_sec": 72.52
+    },
+    {
+      "trial": 31,
+      "is_default": false,
+      "params": {
+        "n_estimators": 400,
+        "learning_rate": 0.0219,
+        "num_leaves": 39,
+        "min_child_samples": 34,
+        "colsample_bytree": 1.0,
+        "subsample": 0.827
+      },
+      "val_macro_f1": 0.22187861543768533,
+      "val_oa": 0.32824222106950135,
+      "fit_eval_sec": 33.08
+    },
+    {
+      "trial": 32,
+      "is_default": false,
+      "params": {
+        "n_estimators": 550,
+        "learning_rate": 0.0225,
+        "num_leaves": 79,
+        "min_child_samples": 73,
+        "colsample_bytree": 1.0,
+        "subsample": 0.777
+      },
+      "val_macro_f1": 0.22268014111782924,
+      "val_oa": 0.3265215270627037,
+      "fit_eval_sec": 69.13
+    },
+    {
+      "trial": 33,
+      "is_default": false,
+      "params": {
+        "n_estimators": 500,
+        "learning_rate": 0.0211,
+        "num_leaves": 117,
+        "min_child_samples": 30,
+        "colsample_bytree": 1.0,
+        "subsample": 0.832
+      },
+      "val_macro_f1": 0.22355077082419178,
+      "val_oa": 0.3301080804874461,
+      "fit_eval_sec": 69.21
+    },
+    {
+      "trial": 34,
+      "is_default": false,
+      "params": {
+        "n_estimators": 550,
+        "learning_rate": 0.0206,
+        "num_leaves": 165,
+        "min_child_samples": 62,
+        "colsample_bytree": 1.0,
+        "subsample": 0.855
+      },
+      "val_macro_f1": 0.22098497817787283,
+      "val_oa": 0.3247969619782755,
+      "fit_eval_sec": 143.27
+    },
+    {
+      "trial": 35,
+      "is_default": false,
+      "params": {
+        "n_estimators": 600,
+        "learning_rate": 0.0252,
+        "num_leaves": 150,
+        "min_child_samples": 46,
+        "colsample_bytree": 1.0,
+        "subsample": 0.803
+      },
+      "val_macro_f1": 0.2199239290457155,
+      "val_oa": 0.3242550111099928,
+      "fit_eval_sec": 142.56
+    }
+  ]
+}

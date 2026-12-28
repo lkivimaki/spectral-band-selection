@@ -31,8 +31,9 @@ SUBSAMPLE_SIZE = 300_000
 
 
 def load_metadata() -> tuple[pd.DataFrame, list[dict]]:
-    """Load official 202-band wavelength/FWHM table and 15-class EuroCrops metadata."""
-    bands_df = pd.read_csv(META_DIR / "enmap_bands_remapped.csv")
+    """Load official 202-band wavelength/FWHM/detector table and 15-class EuroCrops metadata."""
+    det_path = META_DIR / "enmap_bands_with_detector.csv"
+    bands_df = pd.read_csv(det_path if det_path.exists() else (META_DIR / "enmap_bands_remapped.csv"))
     classes_meta = json.loads((META_DIR / "eurocrops_15_classes.json").read_text(encoding="utf-8"))
     return bands_df, classes_meta
 
@@ -58,13 +59,17 @@ def stratified_subsample(
 
 
 def make_lgbm(seed: int = RANDOM_SEED) -> lgb.LGBMClassifier:
-    """Standard LightGBM classifier used across Experiments 1-4."""
+    """Optuna-tuned LightGBM classifier (Trial 25, val F1=0.5003) used across Experiments 1-5."""
     return lgb.LGBMClassifier(
         objective="multiclass",
         num_class=15,
-        n_estimators=300,
-        learning_rate=0.05,
-        num_leaves=63,
+        n_estimators=450,
+        learning_rate=0.0367,
+        num_leaves=208,
+        min_child_samples=169,
+        colsample_bytree=0.771,
+        subsample=0.731,
+        subsample_freq=1,
         subsample_for_bin=200_000,
         class_weight="balanced",
         random_state=seed,
@@ -74,11 +79,12 @@ def make_lgbm(seed: int = RANDOM_SEED) -> lgb.LGBMClassifier:
 
 
 def make_rf(seed: int = RANDOM_SEED, verbose: int = 0) -> RandomForestClassifier:
-    """Standard Random Forest classifier used across Experiments 1-4."""
+    """Optuna-tuned Random Forest classifier (Trial 14, val F1=0.4408) used across Experiments 1-5."""
     return RandomForestClassifier(
-        n_estimators=200,
-        max_depth=25,
-        min_samples_leaf=2,
+        n_estimators=300,
+        max_depth=None,
+        min_samples_leaf=1,
+        max_features=0.5,
         class_weight="balanced",
         random_state=seed,
         n_jobs=-1,

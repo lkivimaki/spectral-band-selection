@@ -1,0 +1,30 @@
+{
+  "experiment": "exp5_test_preds_suite",
+  "tag": "s2_srf_rgb_rf",
+  "model": "rf",
+  "k": 3,
+  "band_source": "sentinel2a_srf_v4:B2,B3,B4",
+  "band_indices": null,
+  "wavelengths_nm": [
+    492.715,
+    559.849,
+    664.622
+  ],
+  "params_json": "/scratch/project_2023299/spectral_band_selection/results/roihu/tune_k3/rf_k3_s2_srf_rgb_tuned.json",
+  "params_override": {
+    "n_estimators": 350,
+    "max_depth": 20,
+    "min_samples_leaf": 3,
+    "max_features": 1
+  },
+  "seed": 42,
+  "n_jobs": 64,
+  "train_size": 3631080,
+  "test_size": 1050536,
+  "test_macro_f1": 0.231894,
+  "test_oa": 0.34639,
+  "fit_sec": 62.11,
+  "pred_sec": 4.7,
+  "pred_file": "pred_s2_srf_rgb_rf_seed42.npy.gz",
+  "pred_bytes_gz": 356695
+}

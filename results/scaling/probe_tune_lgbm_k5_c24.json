@@ -1,0 +1,21 @@
+{
+  "probe": "tune_lgbm_scaling",
+  "cores": 24,
+  "k": 5,
+  "band_indices": [
+    5,
+    53,
+    57,
+    76,
+    99
+  ],
+  "band_source": "beam_vnir_only_k20_seed42.json:results_by_k[5]",
+  "train_size": 300000,
+  "val_size": 516652,
+  "load_sec": 2.24,
+  "fit_sec": 36.41,
+  "pred_sec": 46.3,
+  "trial_sec": 82.71,
+  "est_36_trials_min": 49.63,
+  "val_macro_f1": 0.3485
+}

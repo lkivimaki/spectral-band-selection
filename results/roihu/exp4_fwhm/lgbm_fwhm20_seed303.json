@@ -1,0 +1,113 @@
+{
+  "experiment": "exp4_fwhm",
+  "fwhm_arg": "20",
+  "fwhm_label": "20 nm",
+  "fwhm_nm": 20.0,
+  "model": "lgbm",
+  "seed": 303,
+  "train_size": 3631080,
+  "requested_train_size": 0,
+  "val_size": 516652,
+  "test_size": 1050536,
+  "n_jobs": 16,
+  "selected_band_indices": [
+    54,
+    57,
+    74
+  ],
+  "center_wavelengths_nm": [
+    713.307,
+    734.431,
+    863.455
+  ],
+  "native_fwhms_nm": [
+    8.2102,
+    8.46592,
+    9.73971
+  ],
+  "mean_native_fwhm_nm": 8.81,
+  "si_cmos_cutoff_nm": 1000.0,
+  "filter_details": [
+    {
+      "center_nm": 713.307,
+      "native_fwhm_nm": 8.2102,
+      "kernel_fwhm_nm": 18.237,
+      "effective_fwhm_nm": 20.0,
+      "n_contributing_bands": 5,
+      "wavelength_span_nm": [
+        699.567,
+        727.324
+      ]
+    },
+    {
+      "center_nm": 734.431,
+      "native_fwhm_nm": 8.46592,
+      "kernel_fwhm_nm": 18.12,
+      "effective_fwhm_nm": 20.0,
+      "n_contributing_bands": 5,
+      "wavelength_span_nm": [
+        720.282,
+        748.833
+      ]
+    },
+    {
+      "center_nm": 863.455,
+      "native_fwhm_nm": 9.73971,
+      "kernel_fwhm_nm": 17.468,
+      "effective_fwhm_nm": 20.0,
+      "n_contributing_bands": 5,
+      "wavelength_span_nm": [
+        847.601,
+        879.442
+      ]
+    }
+  ],
+  "params_json": "results/roihu/tune_k3/lgbm_k3_vnir_tuned.json",
+  "params_override": {
+    "n_estimators": 450,
+    "learning_rate": 0.0226,
+    "num_leaves": 45,
+    "min_child_samples": 94,
+    "colsample_bytree": 1.0,
+    "subsample": 0.886
+  },
+  "class_names": [
+    "lolium_ryegrass",
+    "grain_maize_corn_popcorn",
+    "clover",
+    "triticale",
+    "alfalfa_lucerne",
+    "vineyards_wine_vine_rebland_grapes",
+    "walnuts",
+    "olive_plantations",
+    "almond",
+    "sunflower",
+    "cotton",
+    "orchards_fruits",
+    "legumes_dried_pulses_protein_crops",
+    "soy_soybeans",
+    "other_dry_pulses"
+  ],
+  "train_eval_sec": 124.69,
+  "val_macro_f1": 0.27038126874599383,
+  "val_oa": 0.4290721801135,
+  "test_macro_f1": 0.27910204706653696,
+  "test_oa": 0.4089997867755127,
+  "test_per_class_f1": [
+    0.09325484076884885,
+    0.6937670893586295,
+    0.07491584501157877,
+    0.22047416386770674,
+    0.19579819677615834,
+    0.4997258412501639,
+    0.2945815099046532,
+    0.5271687931054535,
+    0.10570824524312897,
+    0.4200156964628833,
+    0.2103125797693361,
+    0.33202678849548334,
+    0.1575555794221888,
+    0.3066821786282612,
+    0.05454335793357933
+  ]
+}

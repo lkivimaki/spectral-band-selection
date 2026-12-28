@@ -1,0 +1,40 @@
+{
+  "experiment": "exp5_test_preds_suite",
+  "tag": "s2_srf_all11_lgbm",
+  "model": "lgbm",
+  "k": 11,
+  "band_source": "sentinel2a_srf_v4:B1,B2,B3,B4,B5,B6,B7,B8,B8A,B9,B12",
+  "band_indices": null,
+  "wavelengths_nm": [
+    442.695,
+    492.715,
+    559.849,
+    664.622,
+    704.115,
+    740.492,
+    782.753,
+    832.79,
+    864.711,
+    945.054,
+    2202.368
+  ],
+  "params_json": "/scratch/project_2023299/spectral_band_selection/results/roihu/tune_s2_srf_multi/lgbm_s2_srf_all11_tuned.json",
+  "params_override": {
+    "n_estimators": 550,
+    "learning_rate": 0.0747,
+    "num_leaves": 210,
+    "min_child_samples": 188,
+    "colsample_bytree": 1.0,
+    "subsample": 0.764
+  },
+  "seed": 42,
+  "n_jobs": 16,
+  "train_size": 3631080,
+  "test_size": 1050536,
+  "test_macro_f1": 0.436176,
+  "test_oa": 0.583761,
+  "fit_sec": 174.35,
+  "pred_sec": 143.68,
+  "pred_file": "pred_s2_srf_all11_lgbm_seed42.npy.gz",
+  "pred_bytes_gz": 302109
+}

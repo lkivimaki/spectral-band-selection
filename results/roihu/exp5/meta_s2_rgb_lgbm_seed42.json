@@ -1,0 +1,36 @@
+{
+  "experiment": "exp5_test_preds_suite",
+  "tag": "s2_rgb_lgbm",
+  "model": "lgbm",
+  "k": 3,
+  "band_source": "cli_band_indices",
+  "band_indices": [
+    15,
+    29,
+    47
+  ],
+  "wavelengths_nm": [
+    491.633,
+    560.947,
+    666.435
+  ],
+  "params_json": "/scratch/project_2023299/spectral_band_selection/results/roihu/tune_k3/lgbm_k3_s2_rgb_tuned.json",
+  "params_override": {
+    "n_estimators": 550,
+    "learning_rate": 0.0328,
+    "num_leaves": 59,
+    "min_child_samples": 27,
+    "colsample_bytree": 1.0,
+    "subsample": 0.805
+  },
+  "seed": 42,
+  "n_jobs": 16,
+  "train_size": 3631080,
+  "test_size": 1050536,
+  "test_macro_f1": 0.220468,
+  "test_oa": 0.30626,
+  "fit_sec": 152.69,
+  "pred_sec": 47.0,
+  "pred_file": "pred_s2_rgb_lgbm_seed42.npy.gz",
+  "pred_bytes_gz": 350159
+}

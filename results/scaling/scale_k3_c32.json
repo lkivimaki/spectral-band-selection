@@ -1,0 +1,13 @@
+{
+  "job_id": "4243781",
+  "k_bands": 3,
+  "n_train": 3631080,
+  "n_estimators_bench": 100,
+  "cores": 32,
+  "mem_gib": 64.0,
+  "load_sec": 1.4,
+  "fit_sec": 46.04,
+  "est_full_450_min": 3.45,
+  "bu_per_hour": 24.0,
+  "est_bu_per_450_run": 1.38
+}

@@ -1,0 +1,13 @@
+model,model_key,mode,seed,k3_band_indices,k3_wavelengths_nm,k3_val_f1,k10_val_f1,k12_val_f1,first_swir_k
+LightGBM,lgbm,VNIR-only,42,"[54, 57, 74]","713.3, 734.4, 863.5",0.2669,0.3941,0.4,None (VNIR-only)
+LightGBM,lgbm,VNIR-only,101,"[53, 57, 74]","706.4, 734.4, 863.5",0.2659,0.3935,0.4023,None (VNIR-only)
+LightGBM,lgbm,VNIR-only,202,"[52, 57, 74]","699.6, 734.4, 863.5",0.2657,0.3932,0.3999,None (VNIR-only)
+LightGBM,lgbm,VNIR+SWIR,42,"[55, 58, 73]","720.3, 741.6, 855.5",0.2625,0.4071,0.4198,8
+LightGBM,lgbm,VNIR+SWIR,101,"[55, 58, 75]","720.3, 741.6, 871.4",0.2618,0.4096,0.4218,8
+LightGBM,lgbm,VNIR+SWIR,202,"[55, 58, 71]","720.3, 741.6, 839.7",0.2616,0.4058,0.4181,9
+Random Forest,rf,VNIR-only,42,"[57, 76, 99]","734.4, 879.4, 993.1",0.2768,0.3766,0.3799,None (VNIR-only)
+Random Forest,rf,VNIR-only,101,"[57, 74, 99]","734.4, 863.5, 993.1",0.2792,0.3782,0.3813,None (VNIR-only)
+Random Forest,rf,VNIR-only,202,"[56, 63, 96]","727.3, 778.3, 976.8",0.2747,0.3832,0.3849,None (VNIR-only)
+Random Forest,rf,VNIR+SWIR,42,"[55, 58, 72]","720.3, 741.6, 847.6",0.2723,0.3878,0.3944,8
+Random Forest,rf,VNIR+SWIR,101,"[55, 61, 96]","720.3, 763.5, 976.8",0.2741,0.3863,0.3944,9
+Random Forest,rf,VNIR+SWIR,202,"[55, 58, 77]","720.3, 741.6, 887.5",0.2733,0.3839,0.3927,8

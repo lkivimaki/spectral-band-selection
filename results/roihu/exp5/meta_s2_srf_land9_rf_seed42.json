@@ -1,0 +1,36 @@
+{
+  "experiment": "exp5_test_preds_suite",
+  "tag": "s2_srf_land9_rf",
+  "model": "rf",
+  "k": 9,
+  "band_source": "sentinel2a_srf_v4:B2,B3,B4,B5,B6,B7,B8,B8A,B12",
+  "band_indices": null,
+  "wavelengths_nm": [
+    492.715,
+    559.849,
+    664.622,
+    704.115,
+    740.492,
+    782.753,
+    832.79,
+    864.711,
+    2202.368
+  ],
+  "params_json": "/scratch/project_2023299/spectral_band_selection/results/roihu/tune_s2_srf_multi/rf_s2_srf_land9_tuned.json",
+  "params_override": {
+    "n_estimators": 250,
+    "max_depth": 35,
+    "min_samples_leaf": 3,
+    "max_features": 6
+  },
+  "seed": 42,
+  "n_jobs": 64,
+  "train_size": 3631080,
+  "test_size": 1050536,
+  "test_macro_f1": 0.410654,
+  "test_oa": 0.609562,
+  "fit_sec": 219.07,
+  "pred_sec": 4.6,
+  "pred_file": "pred_s2_srf_land9_rf_seed42.npy.gz",
+  "pred_bytes_gz": 267700
+}

@@ -1,0 +1,80 @@
+{
+  "experiment": "exp2_eval",
+  "band_set": "rf_beam_vnir_swir_k5",
+  "model": "rf",
+  "seed": 404,
+  "train_size": 3631080,
+  "requested_train_size": 0,
+  "val_size": 516652,
+  "test_size": 1050536,
+  "n_jobs": 64,
+  "k": 5,
+  "band_source": "beam_rf_vnir_swir_k20_seed42.json:top10_per_step[k5][0]",
+  "band_indices": [
+    10,
+    55,
+    61,
+    98,
+    99
+  ],
+  "wavelengths_nm": [
+    468.265,
+    720.282,
+    763.472,
+    984.932,
+    993.083
+  ],
+  "native_fwhm_nm": [
+    5.88775,
+    8.29433,
+    8.80311,
+    10.7183,
+    10.6375
+  ],
+  "params_json": "results/roihu/tune_intersection/rf_beam_vnir_swir_k5_tuned.json",
+  "params_override": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 3,
+    "max_features": 3
+  },
+  "class_names": [
+    "lolium_ryegrass",
+    "grain_maize_corn_popcorn",
+    "clover",
+    "triticale",
+    "alfalfa_lucerne",
+    "vineyards_wine_vine_rebland_grapes",
+    "walnuts",
+    "olive_plantations",
+    "almond",
+    "sunflower",
+    "cotton",
+    "orchards_fruits",
+    "legumes_dried_pulses_protein_crops",
+    "soy_soybeans",
+    "other_dry_pulses"
+  ],
+  "train_eval_sec": 83.37,
+  "val_macro_f1": 0.37289117119933385,
+  "val_oa": 0.5782248012201636,
+  "test_macro_f1": 0.37288785880102165,
+  "test_oa": 0.5404993260583169,
+  "test_per_class_f1": [
+    0.2834881087202718,
+    0.7430577705838947,
+    0.20660966027270627,
+    0.2591293454431569,
+    0.269750182020308,
+    0.5653324195344666,
+    0.34250149970006,
+    0.6603311727969424,
+    0.17238740708351552,
+    0.5608790710365087,
+    0.49398947295837453,
+    0.3926401566414236,
+    0.19988788868005408,
+    0.34845435517630013,
+    0.09487937136734098
+  ]
+}

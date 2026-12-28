@@ -1,0 +1,17 @@
+{
+  "probe": "eval_intersection_k20_scaling",
+  "model": "rf",
+  "cores": 192,
+  "k": 20,
+  "band_source": "beam_rf_vnir_swir_k20_seed42.json:top10_per_step[k20][0]",
+  "params_json": "results/roihu/tune_intersection/rf_beam_vnir_swir_k20_tuned.json",
+  "probe_trees": 50,
+  "full_trees": 250,
+  "scale_factor": 5.0,
+  "load_sec": 1.46,
+  "fit_sec": 63.71,
+  "eval_sec": 1.74,
+  "probe_total_sec": 65.45,
+  "est_full_eval_min": 5.45,
+  "val_macro_f1_probe": 0.4813
+}

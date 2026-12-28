@@ -1,0 +1,7 @@
+band_set_key,band_set_label,k,s2_bands,model,model_key,n_seeds,val_f1_mean,val_f1_std,test_f1_mean,test_f1_std,test_oa_mean,test_oa_std
+s2_srf_vnir8,Sentinel-2A SRF 8-Band VNIR (B2-B8A),8,B2/B3/B4/B5/B6/B7/B8/B8A,LightGBM,lgbm,5,0.391,0.0004,0.3984,0.0005,0.5482,0.0008
+s2_srf_vnir8,Sentinel-2A SRF 8-Band VNIR (B2-B8A),8,B2/B3/B4/B5/B6/B7/B8/B8A,Random Forest,rf,5,0.3973,0.0002,0.4026,0.0001,0.6036,0.0001
+s2_srf_land9,"Sentinel-2A SRF 9-Band L2A Land (B2-B8A, B12)",9,B2/B3/B4/B5/B6/B7/B8/B8A/B12,LightGBM,lgbm,5,0.4027,0.0002,0.4096,0.0003,0.5599,0.0002
+s2_srf_land9,"Sentinel-2A SRF 9-Band L2A Land (B2-B8A, B12)",9,B2/B3/B4/B5/B6/B7/B8/B8A/B12,Random Forest,rf,5,0.4076,0.0003,0.4104,0.0002,0.6095,0.0001
+s2_srf_all11,"Sentinel-2A SRF 11-Band All-Intact (B1-B9, B12)",11,B1/B2/B3/B4/B5/B6/B7/B8/B8A/B9/B12,LightGBM,lgbm,5,0.4211,0.0027,0.4352,0.0025,0.5823,0.0036
+s2_srf_all11,"Sentinel-2A SRF 11-Band All-Intact (B1-B9, B12)",11,B1/B2/B3/B4/B5/B6/B7/B8/B8A/B9/B12,Random Forest,rf,5,0.4224,0.0001,0.4321,0.0001,0.6204,0.0001

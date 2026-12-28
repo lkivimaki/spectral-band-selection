@@ -64,10 +64,12 @@ def build_filter_matrix(
     dlam: np.ndarray,
     selected_indices: list[int],
     target_fwhm: float | None,
+    vnir_mask: np.ndarray | None = None,
 ) -> tuple[np.ndarray, list[dict]]:
     """Build (202, 3) normalized Gaussian filter weight matrix W for target_fwhm."""
     W = np.zeros((len(wavelengths), len(selected_indices)), dtype=np.float32)
     meta = []
+    allowed_mask = (wavelengths <= 1000.0) if vnir_mask is None else (vnir_mask & (wavelengths <= 1000.0))
 
     for col, b_idx in enumerate(selected_indices):
         cwl, nat_fwhm = float(wavelengths[b_idx]), float(native_fwhms[b_idx])
@@ -78,7 +80,12 @@ def build_filter_matrix(
             kernel_fwhm = math.sqrt(target_fwhm**2 - nat_fwhm**2)
             sigma = kernel_fwhm / FWHM_TO_SIGMA
             dist = np.abs(wavelengths - cwl)
-            weights = np.where(dist <= 2.5 * sigma, np.exp(-0.5 * (dist / sigma) ** 2) * dlam, 0.0)
+            # Restrict strictly to VNIR detector bands <= 1,000 nm (no SWIR overlap leakage)
+            weights = np.where(
+                (dist <= 2.5 * sigma) & allowed_mask,
+                np.exp(-0.5 * (dist / sigma) ** 2) * dlam,
+                0.0,
+            )
             weights /= weights.sum()
             W[:, col] = weights.astype(np.float32)
             contrib = np.where(weights > 0)[0]
@@ -127,12 +134,14 @@ def main() -> None:
 
     wls = bands_df["center_nm"].to_numpy(dtype=np.float64)
     nat_all = bands_df["fwhm_nm"].to_numpy(dtype=np.float64)
-    dlam = compute_trapezoidal_dlambda(wls)
+    vnir_mask = (bands_df["detector"] == "VNIR").to_numpy()
+    dlam = np.zeros(len(wls), dtype=np.float64)
+    dlam[vnir_mask] = compute_trapezoidal_dlambda(wls[vnir_mask])
 
     for target_fwhm in TARGET_FWHMS:
         label = f"Native (~{mean_nat:.1f} nm)" if target_fwhm is None else f"{target_fwhm} nm"
         fwhm_num = mean_nat if target_fwhm is None else float(target_fwhm)
-        W, fmeta = build_filter_matrix(wls, nat_all, dlam, sel_idx, target_fwhm)
+        W, fmeta = build_filter_matrix(wls, nat_all, dlam, sel_idx, target_fwhm, vnir_mask=vnir_mask)
         state["filter_details"][label] = fmeta
 
         print(f"\n=== FWHM: {label} (bands/filter: {[m['n_contributing_bands'] for m in fmeta]}) ===", flush=True)

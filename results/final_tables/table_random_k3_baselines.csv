@@ -1,0 +1,21 @@
+pool_key,pool_label,triplet_id,band_indices,wavelengths_nm,model,model_key,val_macro_f1,test_macro_f1,test_oa
+rand_vnir,Random 3-Band (VNIR-only),rand_vnir_1,"[7, 59, 69]","454.2, 748.8, 824.1",LightGBM,lgbm,0.2378,0.2429,0.3383
+rand_vnir,Random 3-Band (VNIR-only),rand_vnir_2,"[7, 63, 76]","454.2, 778.3, 879.4",LightGBM,lgbm,0.2081,0.2248,0.3053
+rand_vnir,Random 3-Band (VNIR-only),rand_vnir_3,"[46, 66, 94]","660.0, 801.0, 968.6",LightGBM,lgbm,0.2448,0.2634,0.3902
+rand_vnir,Random 3-Band (VNIR-only),rand_vnir_4,"[11, 46, 69]","472.9, 660.0, 824.1",LightGBM,lgbm,0.2098,0.2278,0.315
+rand_vnir,Random 3-Band (VNIR-only),rand_vnir_5,"[16, 33, 44]","496.3, 582.5, 647.3",LightGBM,lgbm,0.2177,0.2145,0.2929
+rand_vnir,Random 3-Band (VNIR-only),rand_vnir_1,"[7, 59, 69]","454.2, 748.8, 824.1",Random Forest,rf,0.2514,0.2528,0.3758
+rand_vnir,Random 3-Band (VNIR-only),rand_vnir_2,"[7, 63, 76]","454.2, 778.3, 879.4",Random Forest,rf,0.2296,0.2379,0.3441
+rand_vnir,Random 3-Band (VNIR-only),rand_vnir_3,"[46, 66, 94]","660.0, 801.0, 968.6",Random Forest,rf,0.261,0.2729,0.4207
+rand_vnir,Random 3-Band (VNIR-only),rand_vnir_4,"[11, 46, 69]","472.9, 660.0, 824.1",Random Forest,rf,0.2403,0.2466,0.405
+rand_vnir,Random 3-Band (VNIR-only),rand_vnir_5,"[16, 33, 44]","496.3, 582.5, 647.3",Random Forest,rf,0.2417,0.2304,0.3486
+rand_all,Random 3-Band (VNIR+SWIR),rand_all_1,"[80, 128, 166]","903.6, 1553.4, 2165.7",LightGBM,lgbm,0.2099,0.2236,0.3269
+rand_all,Random 3-Band (VNIR+SWIR),rand_all_2,"[18, 45, 90]","505.9, 653.6, 951.7",LightGBM,lgbm,0.2018,0.2189,0.3053
+rand_all,Random 3-Band (VNIR+SWIR),rand_all_3,"[12, 167, 172]","477.6, 2174.3, 2216.5",LightGBM,lgbm,0.2195,0.218,0.2965
+rand_all,Random 3-Band (VNIR+SWIR),rand_all_4,"[33, 141, 152]","582.5, 1939.4, 2042.1",LightGBM,lgbm,0.215,0.2184,0.3288
+rand_all,Random 3-Band (VNIR+SWIR),rand_all_5,"[89, 180, 194]","944.2, 2282.3, 2392.6",LightGBM,lgbm,0.185,0.2052,0.2779
+rand_all,Random 3-Band (VNIR+SWIR),rand_all_1,"[80, 128, 166]","903.6, 1553.4, 2165.7",Random Forest,rf,0.2353,0.2418,0.4087
+rand_all,Random 3-Band (VNIR+SWIR),rand_all_2,"[18, 45, 90]","505.9, 653.6, 951.7",Random Forest,rf,0.2238,0.2317,0.3488
+rand_all,Random 3-Band (VNIR+SWIR),rand_all_3,"[12, 167, 172]","477.6, 2174.3, 2216.5",Random Forest,rf,0.2412,0.2282,0.3598
+rand_all,Random 3-Band (VNIR+SWIR),rand_all_4,"[33, 141, 152]","582.5, 1939.4, 2042.1",Random Forest,rf,0.227,0.2271,0.3718
+rand_all,Random 3-Band (VNIR+SWIR),rand_all_5,"[89, 180, 194]","944.2, 2282.3, 2392.6",Random Forest,rf,0.2028,0.2191,0.334

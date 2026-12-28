@@ -1,0 +1,370 @@
+{
+  "experiment": "exp2_beam_rf_sensitivity",
+  "mode": "vnir_swir",
+  "candidate_count": 202,
+  "n_jobs": 16,
+  "args": {
+    "mode": "vnir_swir",
+    "k": 3,
+    "beam_width": 3,
+    "subsample": 150000,
+    "val_subsample": 150000,
+    "n_estimators": 50,
+    "max_depth": 15,
+    "max_samples": 0.5,
+    "class_weight": "balanced",
+    "seed": 42,
+    "n_jobs": 16,
+    "out": "results/roihu/exp2/beam_rf_vnir_swir_seed42.json"
+  },
+  "elapsed_sec": 430.3,
+  "best_bands": [
+    55,
+    63,
+    96
+  ],
+  "best_center_wavelengths_nm": [
+    720.282,
+    778.333,
+    976.783
+  ],
+  "best_val_macro_f1": 0.27029791027172373,
+  "top10_per_step": {
+    "k1": [
+      {
+        "bands": [
+          55
+        ],
+        "center_wavelengths_nm": [
+          720.282
+        ],
+        "val_macro_f1": 0.10025327158049244
+      },
+      {
+        "bands": [
+          54
+        ],
+        "center_wavelengths_nm": [
+          713.307
+        ],
+        "val_macro_f1": 0.09950011862100525
+      },
+      {
+        "bands": [
+          159
+        ],
+        "center_wavelengths_nm": [
+          2104.86
+        ],
+        "val_macro_f1": 0.09482894032611854
+      },
+      {
+        "bands": [
+          162
+        ],
+        "center_wavelengths_nm": [
+          2131.17
+        ],
+        "val_macro_f1": 0.09469950140630673
+      },
+      {
+        "bands": [
+          160
+        ],
+        "center_wavelengths_nm": [
+          2113.67
+        ],
+        "val_macro_f1": 0.09447601768590135
+      },
+      {
+        "bands": [
+          145
+        ],
+        "center_wavelengths_nm": [
+          1977.37
+        ],
+        "val_macro_f1": 0.0943230327839565
+      },
+      {
+        "bands": [
+          155
+        ],
+        "center_wavelengths_nm": [
+          2069.24
+        ],
+        "val_macro_f1": 0.09429500798271201
+      },
+      {
+        "bands": [
+          156
+        ],
+        "center_wavelengths_nm": [
+          2078.21
+        ],
+        "val_macro_f1": 0.09421460643296513
+      },
+      {
+        "bands": [
+          53
+        ],
+        "center_wavelengths_nm": [
+          706.401
+        ],
+        "val_macro_f1": 0.09415115950051223
+      },
+      {
+        "bands": [
+          198
+        ],
+        "center_wavelengths_nm": [
+          2423.01
+        ],
+        "val_macro_f1": 0.09373046594827159
+      }
+    ],
+    "k2": [
+      {
+        "bands": [
+          55,
+          65
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          793.402
+        ],
+        "val_macro_f1": 0.21328463318143073
+      },
+      {
+        "bands": [
+          55,
+          66
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          801.01
+        ],
+        "val_macro_f1": 0.2125181890088822
+      },
+      {
+        "bands": [
+          55,
+          63
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          778.333
+        ],
+        "val_macro_f1": 0.2122569726933356
+      },
+      {
+        "bands": [
+          55,
+          61
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          763.472
+        ],
+        "val_macro_f1": 0.21165342504040172
+      },
+      {
+        "bands": [
+          55,
+          62
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          770.876
+        ],
+        "val_macro_f1": 0.21105690609477884
+      },
+      {
+        "bands": [
+          55,
+          72
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          847.601
+        ],
+        "val_macro_f1": 0.2108812561727926
+      },
+      {
+        "bands": [
+          55,
+          64
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          785.843
+        ],
+        "val_macro_f1": 0.21035112220346705
+      },
+      {
+        "bands": [
+          55,
+          67
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          808.665
+        ],
+        "val_macro_f1": 0.21013758652977513
+      },
+      {
+        "bands": [
+          55,
+          69
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          824.112
+        ],
+        "val_macro_f1": 0.20937839974075673
+      },
+      {
+        "bands": [
+          55,
+          68
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          816.367
+        ],
+        "val_macro_f1": 0.20895812818873147
+      }
+    ],
+    "k3": [
+      {
+        "bands": [
+          55,
+          63,
+          96
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          778.333,
+          976.783
+        ],
+        "val_macro_f1": 0.27029791027172373
+      },
+      {
+        "bands": [
+          55,
+          63,
+          94
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          778.333,
+          968.638
+        ],
+        "val_macro_f1": 0.2693940922917831
+      },
+      {
+        "bands": [
+          55,
+          63,
+          98
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          778.333,
+          984.932
+        ],
+        "val_macro_f1": 0.26885739693030847
+      },
+      {
+        "bands": [
+          55,
+          63,
+          92
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          778.333,
+          960.495
+        ],
+        "val_macro_f1": 0.2686697875389026
+      },
+      {
+        "bands": [
+          55,
+          65,
+          92
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          793.402,
+          960.495
+        ],
+        "val_macro_f1": 0.26862767247396346
+      },
+      {
+        "bands": [
+          55,
+          66,
+          96
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          801.01,
+          976.783
+        ],
+        "val_macro_f1": 0.2684606828671985
+      },
+      {
+        "bands": [
+          55,
+          65,
+          94
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          793.402,
+          968.638
+        ],
+        "val_macro_f1": 0.26826336001854423
+      },
+      {
+        "bands": [
+          55,
+          65,
+          96
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          793.402,
+          976.783
+        ],
+        "val_macro_f1": 0.2679968130740805
+      },
+      {
+        "bands": [
+          55,
+          66,
+          92
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          801.01,
+          960.495
+        ],
+        "val_macro_f1": 0.26786583526915114
+      },
+      {
+        "bands": [
+          55,
+          63,
+          83
+        ],
+        "center_wavelengths_nm": [
+          720.282,
+          778.333,
+          919.827
+        ],
+        "val_macro_f1": 0.2677960779438241
+      }
+    ]
+  }
+}
