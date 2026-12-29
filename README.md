@@ -1,10 +1,10 @@
 # Optimizing Spectral Band Selection for Low-Cost Multispectral Crop Classification
 
-Reproducible Python and SLURM pipeline for the Bachelor's thesis *"Optimizing Spectral Band Selection for Low-Cost Multispectral Crop Classification Using Machine Learning"* (SAMK, 2026) using the **SpectralEarth EnMAP-EuroCrops** hyperspectral benchmark (1,800 patches, 202 bands, 15 European crop classes, 5,198,268 valid crop pixels).
+Reproducible Python and SLURM pipeline for the Bachelor's thesis *"Optimizing Spectral Band Selection for Low-Cost Multispectral Crop Classification Using Machine Learning"* (SAMK, 2026) using the **SpectralEarth EnMAP-EuroCrops** hyperspectral dataset (1,800 patches, 202 bands, 15 European crop classes, 5,198,268 valid crop pixels).
 
 **Data Licensing Note:** Raw EnMAP GeoTIFFs (`data/`), `.npz` pixel caches, SLURM logs (`logs/`), and the reference SpectralEarth archive (`ref_spectral_earth/`) are excluded from Git via `.gitignore` in accordance with DLR EnMAP terms (`Contains modified EnMAP data © DLR [2022-2024]`).
 
-**AI Assistance Note:** AI tools (Google Gemini / Antigravity CLI) assisted in writing, debugging, refactoring, and documenting these Python and SLURM scripts; all code, outputs, and figures were reviewed, executed, and verified by the author.
+**AI Assistance Note:** AI tools assisted in writing, debugging, refactoring, and documenting these Python and SLURM scripts; all code, outputs, and figures were reviewed, executed, and verified by the author.
 
 ---
 
@@ -14,7 +14,7 @@ Reproducible Python and SLURM pipeline for the Bachelor's thesis *"Optimizing Sp
 spectral_band_selection/
 ├── metadata/                 # Verified EnMAP wavelengths/FWHMs/detectors, ESA S2A SRFs, HCAT2 & splits
 ├── results/                  # Verified JSON & CSV experiment outputs (results/roihu/, results/final_tables/)
-├── figures/                  # Publication-ready 300-DPI PNG figures for the thesis
+├── figures/                  # Publication-ready PNG figures for the thesis
 ├── slurm/                    # CSC Roihu HPC SLURM job scripts (including submit_k202_pipeline.sh)
 └── src/
     # Shared Utilities & Spectral Modeling
@@ -42,7 +42,7 @@ spectral_band_selection/
     ├── roihu_probe_eval_scaling.py    # HPC utility: CPU-scaling benchmark for 3.63M model evaluation
     ├── roihu_probe_tune_scaling.py    # HPC utility: CPU-scaling benchmark for Optuna tuning
     # Local Aggregation, Significance Tests & Figures
-    ├── aggregate_and_plot_roihu.py    # Aggregate all Roihu JSONs into thesis CSV tables & 300-DPI figures
+    ├── aggregate_and_plot_roihu.py    # Aggregate all Roihu JSONs into thesis CSV tables & figures
     ├── eval_patch_significance.py     # 357-patch cluster bootstrap (B = 2,000), Wilcoxon & McNemar tests
     └── exp5_spatial_error_analysis.py # Exp 5: 360-patch field interior vs. border error analysis & maps
 ```
@@ -80,7 +80,7 @@ All Python scripts in `src/` use relative paths and accept `--n-jobs` directly, 
 | :--- | :--- | :--- |
 | **Exp 1: Band-Count Reduction (`202 -> 3`)** | Equal-budget `k = 202` Optuna tuning (`300k / 36` trials), 5-seed `k = 202` baseline + importance rankings, and `202 -> 3` pruning curve (also chains Exp 2.3 own-importance tuning/eval and `k = 202` / `beam_vnir_k10` Exp 5 prediction exports; 134 tasks total) | `bash slurm/submit_k202_pipeline.sh` |
 | **Exp 2.1: Heuristic Beam Search & 3-Seed Stability** | Width-10 beam search (`k = 1..20`, `seed = 42`, VNIR-only & VNIR+SWIR) for LightGBM and Random Forest, plus 3-seed repeatability check (`k = 1..12`, seeds `101, 202`) | `sbatch slurm/exp2_1_beam_k20.sh` and `sbatch slurm/exp2_1_beam_stability_k12.sh` |
-| **Exp 2.2: 3-Band Cross-Matrix & Baselines** | Equal-budget Optuna tuning + `3.63M x 5 seeds` evaluation of all four 3-band beam subsets, narrow Sentinel-2 proxies, official ESA Sentinel-2A SRF `k = 3` (RGB/CIR/RE) & multi-band (`8/9/11`) benchmarks, and 10 random 3-band triplets | `slurm/exp2_2_tune_k3_main.sh` -> `slurm/exp2_2_eval_k3_main.sh`; `slurm/exp2_2_tune_k3_rf_beam.sh` -> `slurm/exp2_2_eval_k3_rf_beam.sh`; `slurm/exp2_2_tune_k3_s2_srf.sh` -> `slurm/exp2_2_eval_k3_s2_srf.sh`; `slurm/exp2_2_tune_s2_srf_multi.sh` -> `slurm/exp2_2_eval_s2_srf_multi.sh`; `slurm/exp2_2_tune_k3_random.sh` -> `slurm/exp2_2_eval_k3_random.sh` |
+| **Exp 2.2: 3-Band Cross-Matrix & Baselines** | Equal-budget Optuna tuning + `3.63M x 5 seeds` evaluation of all four 3-band beam subsets, narrow Sentinel-2 proxies, official ESA Sentinel-2A SRF `k = 3` (RGB/CIR/RE) & multi-band (`8/9/11`) benchmarks, and 10 random 3-band triplets | `slurm/exp2_2_tune_k3_main.sh` -> `slurm/exp2_2_eval_k3_main.sh`<br>`slurm/exp2_2_tune_k3_rf_beam.sh` -> `slurm/exp2_2_eval_k3_rf_beam.sh`<br>`slurm/exp2_2_tune_k3_s2_srf.sh` -> `slurm/exp2_2_eval_k3_s2_srf.sh`<br>`slurm/exp2_2_tune_s2_srf_multi.sh` -> `slurm/exp2_2_eval_s2_srf_multi.sh`<br>`slurm/exp2_2_tune_k3_random.sh` -> `slurm/exp2_2_eval_k3_random.sh` |
 | **Exp 2.3: Scalability (`k = 3, 5, 10, 20`)** | Equal-budget tuning + `3.63M x 5 seeds` comparison of Own Importance (in `submit_k202_pipeline.sh`), Own Beam (VNIR-only), and Own Beam (VNIR+SWIR) | `slurm/exp2_3_tune_beam.sh` -> `slurm/exp2_3_eval_beam.sh` (plus `slurm/exp2_3_tune_importance.sh` -> `slurm/exp2_3_eval_importance.sh` via `submit_k202_pipeline.sh`) |
 | **Exp 4: Optical Filter FWHM Sensitivity** | Gaussian bandpass filter sweep (`Native..100 nm`, `3.63M x 5 seeds`, strict `<= 1,000 nm` Si-CMOS cutoff) on locked `k = 3` and LightGBM `k = 5` VNIR-only subsets | `sbatch slurm/exp4_fwhm_k3.sh` and `sbatch slurm/exp4_fwhm_k5.sh` |
 | **Exp 5 & Significance Prediction Exports** | Export full-test `seed = 42` prediction vectors (`pred_*_seed42.npy.gz`) for interior-vs-border spatial error analysis and 357-patch paired significance tests | `slurm/exp5_preds_k3.sh`, `slurm/exp5_preds_suite_beam.sh`, `slurm/exp5_preds_suite_s2_srf.sh` (plus `slurm/exp5_preds_k202.sh` & `slurm/exp5_preds_beam_vnir_k10.sh` via `submit_k202_pipeline.sh`) |
@@ -94,4 +94,4 @@ python src/eval_patch_significance.py
 python src/exp5_spatial_error_analysis.py --preds-dir results/roihu/exp5
 ```
 
-This regenerates all 11 CSV summary tables in `results/final_tables/`, statistical test outputs in `results/patch_significance.json`, spatial error metrics in `results/exp5_spatial_error.json`, and all 300-DPI figures in `figures/`.
+This regenerates all 11 CSV summary tables in `results/final_tables/`, statistical test outputs in `results/patch_significance.json`, spatial error metrics in `results/exp5_spatial_error.json`, and all figures in `figures/`.
