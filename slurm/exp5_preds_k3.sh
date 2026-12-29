@@ -17,7 +17,7 @@ mkdir -p logs/stage3 results/roihu/exp5
 module load python-data/3.12-14.10
 source /projappl/project_2023299/venv_cpu/bin/activate
 
-TAG=${1:?Usage: sbatch slurm/stage3_exp5_preds.sh <202_band_lgbm|3_band_lgbm|202_band_rf|3_band_rf>}
+TAG=${1:?Usage: sbatch slurm/exp5_preds_k3.sh <202_band_lgbm|3_band_lgbm|202_band_rf|3_band_rf>}
 
 python src/roihu_exp5_preds.py \
   --tag "${TAG}" \
