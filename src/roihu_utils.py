@@ -34,7 +34,9 @@ from utils import (
 )
 
 
-# Current Optuna k=202 tuned defaults (mirrors utils.py Trial 25 / Trial 14)
+# Original 150k/26-trial defaults (Trial 25 / Trial 14), NOT the final 300k/36-trial k=202 params.
+# Kept unchanged for reproducibility because Optuna tuning scripts import these as Trial 0.
+# Final k=202 params are loaded via --params-json from results/roihu/tune_k202/.
 LGBM_K202_DEFAULTS: dict[str, Any] = {
     "n_estimators": 450,
     "learning_rate": 0.0367,
@@ -218,7 +220,7 @@ def evaluate_model_extended(
         "val_oa": float(accuracy_score(y_val, val_pred)),
         "test_macro_f1": float(f1_score(y_test, test_pred, average="macro")),
         "test_oa": float(accuracy_score(y_test, test_pred)),
-        "test_per_class_f1": [float(v) for v in f1_score(y_test, test_pred, average=None)],
+        "test_per_class_f1": [float(v) for v in f1_score(y_test, test_pred, average=None, labels=list(range(15)))],
         "test_confusion_matrix": cm.tolist(),
     }
 

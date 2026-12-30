@@ -1,6 +1,6 @@
 r"""Offline 360-patch cluster bootstrap 95% CIs & paired significance tests (seed=42).
 
-Reads the 28 exported full-3.63M seed=42 test prediction vectors from
+Reads the 30 exported full-3.63M seed=42 test prediction vectors from
 `results/roihu/exp5/pred_*_seed42.npy.gz` and ground truth + patch IDs from
 `data/pixel_cache/test.npz` (1,050,536 valid test pixels across 360 geographically
 disjoint test patches).
@@ -28,7 +28,6 @@ from __future__ import annotations
 import gzip
 import json
 import time
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -252,7 +251,7 @@ def main() -> None:
         n10 = int(np.sum(corr_a & (~corr_b)))
         n01 = int(np.sum((~corr_a) & corr_b))
         if n10 + n01 > 0:
-            mcnemar_chi2 = float(((abs(n10 - n01) - 1.0) ** 2) / (n10 + n01))
+            mcnemar_chi2 = float((max(abs(n10 - n01) - 1.0, 0.0) ** 2) / (n10 + n01))
             mcnemar_p = float(chi2.sf(mcnemar_chi2, df=1))
         else:
             mcnemar_chi2, mcnemar_p = 0.0, 1.0

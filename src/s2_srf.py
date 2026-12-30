@@ -171,7 +171,7 @@ def build_s2_srf_matrix(
         # Exact 1 nm integral of covered R_b(lambda) against piecewise-linear EnMAP spectrum.
         w_allowed = np.zeros(len(ewl), dtype=np.float64)
         for lam, val in zip(lam_nz[covered_mask], r_nz[covered_mask]):
-            i = int(np.searchsorted(ewl, lam)) - 1
+            i = int(np.searchsorted(ewl, lam, side="right")) - 1
             i = max(0, min(len(ewl) - 2, i))
             # Guard against ever interpolating across a water-absorption gap.
             if ewl[i + 1] - ewl[i] > ENMAP_GAP_THRESHOLD_NM:

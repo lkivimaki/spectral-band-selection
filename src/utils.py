@@ -40,10 +40,13 @@ def load_metadata() -> tuple[pd.DataFrame, list[dict]]:
 
 def load_pixel_cache() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Load cached valid pixel splits (X_train, y_train, X_val, y_val, X_test, y_test)."""
-    tr = np.load(CACHE_DIR / "train.npz")
-    va = np.load(CACHE_DIR / "val.npz")
-    te = np.load(CACHE_DIR / "test.npz")
-    return tr["X"], tr["y"], va["X"], va["y"], te["X"], te["y"]
+    with np.load(CACHE_DIR / "train.npz") as tr:
+        X_train, y_train = tr["X"], tr["y"]
+    with np.load(CACHE_DIR / "val.npz") as va:
+        X_val, y_val = va["X"], va["y"]
+    with np.load(CACHE_DIR / "test.npz") as te:
+        X_test, y_test = te["X"], te["y"]
+    return X_train, y_train, X_val, y_val, X_test, y_test
 
 
 def stratified_subsample(
@@ -58,6 +61,8 @@ def stratified_subsample(
     return X[idx], y[idx]
 
 
+# Original 150k/26-trial defaults (Trial 25 / Trial 14), NOT the final 300k/36-trial k=202 params.
+# Kept unchanged for reproducibility; final k=202 runs load results/roihu/tune_k202/ via --params-json.
 def make_lgbm(seed: int = RANDOM_SEED) -> lgb.LGBMClassifier:
     """Optuna-tuned LightGBM classifier (Trial 25, val F1=0.5003) used across Experiments 1-5."""
     return lgb.LGBMClassifier(
@@ -107,5 +112,5 @@ def evaluate_model(
         "val_oa": float(accuracy_score(y_val, val_pred)),
         "test_macro_f1": float(f1_score(y_test, test_pred, average="macro")),
         "test_oa": float(accuracy_score(y_test, test_pred)),
-        "test_per_class_f1": [float(v) for v in f1_score(y_test, test_pred, average=None)],
+        "test_per_class_f1": [float(v) for v in f1_score(y_test, test_pred, average=None, labels=list(range(15)))],
     }

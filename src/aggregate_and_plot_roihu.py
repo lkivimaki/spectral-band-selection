@@ -1,4 +1,4 @@
-r"""Aggregate all 368 verified Roihu JSONs into final CSV tables & 300-DPI thesis figures.
+r"""Aggregate verified Roihu JSONs into final CSV tables & 300-DPI thesis figures.
 
 Reads directly from `results/roihu/{exp1,exp2,exp2_eval,exp2_intersection,exp4_fwhm}/`
 (zero model training; runs in ~5 seconds) and writes:
@@ -7,7 +7,8 @@ Reads directly from `results/roihu/{exp1,exp2,exp2_eval,exp2_intersection,exp4_f
       * table_exp2_2_k3_cross_matrix.csv
       * table_exp2_3_intersection.csv
       * table_exp3_per_crop_f1.csv
-      * table_exp4_fwhm.csv
+      * table_exp4_fwhm.csv / table_exp4_fwhm_k5.csv
+      * table_s2_srf_multiband.csv / table_beam_seed_stability_k12.csv / table_random_k3_baselines.csv
   - 300-DPI A4-readable thesis figures in `figures/`:
       * exp1_band_reduction_curve.png
       * exp2_3band_comparison.png
@@ -15,7 +16,7 @@ Reads directly from `results/roihu/{exp1,exp2,exp2_eval,exp2_intersection,exp4_f
       * exp3_per_crop_f1.png
       * exp3_confusion_matrix.png        (RF on locked 3-band VNIR [54,57,74], 5-seed mean)
       * exp3_confusion_matrix_lgbm.png   (LGBM on locked 3-band VNIR [54,57,74], 5-seed mean)
-      * exp4_fwhm_curve.png
+      * exp4_fwhm_curve.png / exp4_fwhm_k3_vs_k5.png
       * exp4_filter_responses.png
 
 Usage (inside activated .venv):
@@ -819,8 +820,8 @@ def plot_exp4_k3_vs_k5(df22: pd.DataFrame, df4: pd.DataFrame, df4_k5: pd.DataFra
     rgb_key = "s2_srf_rgb" if (df22["band_set_key"] == "s2_srf_rgb").any() else "s2_rgb"
     cir_rf = float(df22[(df22["band_set_key"] == cir_key) & (df22["model_key"] == "rf")]["test_f1_mean"].iloc[0])
     rgb_rf = float(df22[(df22["band_set_key"] == rgb_key) & (df22["model_key"] == "rf")]["test_f1_mean"].iloc[0])
-    l_cir = axes[0].axhline(cir_rf, color="#2ca02c", linestyle="--", linewidth=1.5, alpha=0.9, label=f"S2A SRF CIR (RF: {cir_rf:.3f})")
-    l_rgb = axes[0].axhline(rgb_rf, color="#d62728", linestyle=":", linewidth=1.7, alpha=0.95, label=f"S2A SRF RGB (RF: {rgb_rf:.3f})")
+    axes[0].axhline(cir_rf, color="#2ca02c", linestyle="--", linewidth=1.5, alpha=0.9)
+    axes[0].axhline(rgb_rf, color="#d62728", linestyle=":", linewidth=1.7, alpha=0.95)
     axes[0].set_ylim(0.215, 0.392)
     axes[0].text(99.5, cir_rf - 0.0025, f"S2A SRF CIR (RF: {cir_rf:.3f})", color="#1e7e1e", fontsize=8.4, ha="right", va="top", fontweight="semibold")
     axes[0].text(99.5, rgb_rf - 0.0025, f"S2A SRF RGB (RF: {rgb_rf:.3f})", color="#b21f1f", fontsize=8.4, ha="right", va="top", fontweight="semibold")

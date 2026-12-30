@@ -3,7 +3,7 @@
 Mirrors roihu_exp2_eval_task.py (full 3.63M training split x 5 seeds, 100% official val/test,
 optional 15x15 test confusion matrix, atomic JSON writes), projecting EnMAP 202-band spectra
 through the official ESA Sentinel-2A tabulated 1 nm SRF (metadata/sentinel2a_srf_v4.csv,
-VNIR detector only).
+detector-routed VNIR/SWIR).
 
 Usage:
   python src/roihu_s2_srf_eval.py \
@@ -45,7 +45,12 @@ def main() -> None:
         description="Roihu SLURM array task for ESA Sentinel-2A SRF-convolved baseline evaluation."
     )
     parser.add_argument("--band-set-name", type=str, required=True, help="Identifier/name for this band set.")
-    parser.add_argument("--s2-preset", type=str, default=None, help="Preset: s2_srf_rgb, s2_srf_cir, or s2_srf_re.")
+    parser.add_argument(
+        "--s2-preset",
+        type=str,
+        default=None,
+        help="Preset: s2_srf_rgb, s2_srf_cir, s2_srf_re, s2_srf_vnir8, s2_srf_land9, or s2_srf_all11.",
+    )
     parser.add_argument("--s2-bands", type=str, default=None, help='Comma-separated S2 bands, e.g. "B2,B3,B4".')
     parser.add_argument("--model", choices=["lgbm", "rf"], required=True)
     parser.add_argument("--seed", type=int, default=RANDOM_SEED)

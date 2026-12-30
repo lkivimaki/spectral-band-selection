@@ -11,7 +11,6 @@ import rasterio
 ROOT = Path(__file__).resolve().parents[1]
 DATA_ROOT = ROOT / "data" / "enmap_eurocrops"
 META_DIR = ROOT / "metadata"
-RESULTS_DIR = ROOT / "results"
 
 # Exact 15 foreground classes from AABNassim/spectral_earth configs/data/enmap_eurocrops.yaml
 OFFICIAL_CODES = [

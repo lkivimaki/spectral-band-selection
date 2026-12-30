@@ -73,7 +73,7 @@ def build_filter_matrix(
 
     for col, b_idx in enumerate(selected_indices):
         cwl, nat_fwhm = float(wavelengths[b_idx]), float(native_fwhms[b_idx])
-        if target_fwhm is None:
+        if target_fwhm is None or target_fwhm <= nat_fwhm:
             W[b_idx, col] = 1.0
             meta.append({"center_nm": cwl, "native_fwhm_nm": nat_fwhm, "effective_fwhm_nm": nat_fwhm, "n_contributing_bands": 1})
         else:

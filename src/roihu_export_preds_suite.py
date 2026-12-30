@@ -38,7 +38,7 @@ from s2_srf import build_s2_srf_matrix, project_in_chunks, resolve_s2_bands
 
 ROIHU = RESULTS_DIR / "roihu"
 
-# Registry of canonical models to export (12 existing narrow-band + 12 S2A SRF-convolved).
+# Registry of canonical models to export (14 narrow-band + 12 S2A SRF-convolved).
 TAG_REGISTRY: dict[str, dict[str, Any]] = {
     # --- Existing narrow-band baselines & Exp 2.3 checkpoints ---
     "s2_rgb_lgbm":       {"model": "lgbm", "bands": "15,29,47", "params": ROIHU / "tune_k3" / "lgbm_k3_s2_rgb_tuned.json"},

@@ -35,9 +35,9 @@ def format_crop_name(machine_name: str) -> str:
 
 def plot_mean_spectra(classes_meta: list[dict], bands_df: pd.DataFrame) -> Path:
     """Plot mean spectral reflectance curves (418-2446 nm) for all 15 crop classes."""
-    train_data = np.load(CACHE_DIR / "train.npz")
-    X_train = train_data["X"]
-    y_train = train_data["y"]
+    with np.load(CACHE_DIR / "train.npz") as train_data:
+        X_train = train_data["X"]
+        y_train = train_data["y"]
 
     wavelengths = bands_df["center_nm"].to_numpy(dtype=np.float64)
 
